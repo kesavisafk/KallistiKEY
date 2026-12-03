@@ -45,7 +45,7 @@ The SD card runs in SPI mode, with 10 kΩ pull-ups on MISO, MOSI and CS. The RST
 
 ## Bill of materials
 
-The full list is in [`hardware/bom/esp32_bad-usb.csv`](docs/bom/esp32_bad-usb.csv).
+The full list is in [`docs/bom/esp32_bad-usb.csv`](docs/bom/esp32_bad-usb.csv).
 
 | Designator | Value | Footprint | Qty |
 |---|---|---|---|
