@@ -107,22 +107,10 @@ KallistiKEY/
     └── images/               # renders and screenshots
 ```
 
-## Status and to-do
-
-- [ ] Move vias off the small SMD pads (they're currently inside some of them)
-- [ ] Pull the bottom ground pour back from the module's antenna area
-- [ ] Raise the thin silkscreen outlines to 0.15 mm or more
-- [ ] Add firmware and flashing examples
-- [ ] Decide whether to switch the LEDs from 0201 to 0603
-
 ## Responsible use
 
 This project is for learning, security research and testing on systems you own or have explicit permission to test. Don't use it against devices or networks without authorisation. You're responsible for how you use it.
 
 ## License
 
-Choose a license for the hardware, such as CERN-OHL-P or MIT, and add the matching `LICENSE` file.
-
-## Credits
-
-Designed by kesavisafk. The `Kallisti` inscription and the Greek line on the silkscreen come from the Judgement of Paris myth and Sophocles' *Ajax*.
+The design files and documentation in this repository are released under the MIT License, see [`LICENSE`](LICENSE) for more info.
