@@ -4,8 +4,7 @@ A tiny USB-A dongle built around the **ESP32-S3-WROOM-1**, with WiFi, native USB
 
 The name comes from the golden apple Eris threw into the wedding feast, inscribed *Kallisti*, "to the fairest". It's a gift that starts a war. The silkscreen carries a line from Sophocles' *Ajax*: **ΕΧΘΡΩΝ ΑΔΩΡΑ ΔΩΡΑ ΚΟΥΚ ΟΝΗΣΙΜΑ**, "gifts of enemies are no gifts, and bring no benefit".
 
-<!-- Add a 3D render of the board here, for example: -->
-<!-- ![Board render](docs/images/render_top.png) -->
+<!-- ![Board render](docs/images/render_3D.png) -->
 
 ## Features
 
