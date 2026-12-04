@@ -2,7 +2,7 @@
 
 A Bad USB built around the ESP32-S3-WROOM-1, with WiFi, native USB and a microSD slot for payloads. It's shaped like a small USB-A stick, and the design is done in KiCad 9.
 
-![KallistiKEY, fully assembled](docs/images/assembled.png)
+![KallistiKEY fully assembled](docs/images/assembled.png)
 
 ## The Apple of Discord
 
@@ -129,4 +129,4 @@ This is meant for learning, for testing your own devices, and for security resea
 
 ## License
 
-MIT. See `LICENSE`.
+The design files and documentation in this repository are released under the MIT License, see [`LICENSE`](LICENSE) for more info.
