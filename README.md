@@ -87,9 +87,13 @@ Planned behavior for the firmware. Not implemented yet.
 
 ## PCB layout
 
-| Front layout | Back layout |
-|---|---|
-| ![Front layout](docs/images/front-layout.png) | ![Back layout](docs/images/back-layout.png) |
+### Front layout
+
+![Front layout](docs/images/front-layout.png)
+
+### Back layout
+
+![Back layout](docs/images/back-layout.png)
 
 ## Repository layout
 
