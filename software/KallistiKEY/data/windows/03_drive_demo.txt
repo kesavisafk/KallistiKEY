@@ -1,0 +1,8 @@
+REM KallistiKEY - safe file-copy and manual Drive-upload demonstration
+REM Creates a harmless sample file; does not search for or collect personal files.
+REM The user manually chooses whether to upload the sample to their own Drive.
+DEFAULTDELAY 80
+GUI r
+DELAY 500
+STRING powershell -NoProfile -Command "$src=Join-Path $env:USERPROFILE 'Desktop\KallistiKEY-Drive-Demo.txt'; $dst=Join-Path $env:USERPROFILE 'Documents\KallistiKEY-Drive-Demo.txt'; 'This is a harmless KallistiKEY test file created for an authorised demo.' | Set-Content -Path $src; Copy-Item -LiteralPath $src -Destination $dst -Force; Start-Process 'https://drive.google.com/drive/my-drive'; Write-Host ('Demo copied to: '+$dst)"
+ENTER

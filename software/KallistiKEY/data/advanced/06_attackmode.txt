@@ -1,0 +1,3 @@
+REM Storage-only mode — expose the physical SD card as USB MSC
+REM Requires an SD card. Avoid concurrent firmware access while MSC is active.
+ATTACKMODE STORAGE

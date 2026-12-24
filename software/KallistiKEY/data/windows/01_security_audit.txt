@@ -1,0 +1,7 @@
+REM KallistiKEY - Windows security posture audit (read-only)
+REM Run only on a Windows computer you own or are authorised to assess.
+DEFAULTDELAY 80
+GUI r
+DELAY 500
+STRING powershell -NoProfile -Command "$p=Join-Path $env:USERPROFILE 'Desktop\KallistiKEY-Security-Audit.txt'; 'KallistiKEY Windows Security Audit' | Set-Content $p; ('Computer: '+$env:COMPUTERNAME) | Add-Content $p; ('User: '+$env:USERNAME) | Add-Content $p; ('OS: '+(Get-CimInstance Win32_OperatingSystem).Caption) | Add-Content $p; '--- Firewall profiles ---' | Add-Content $p; (Get-NetFirewallProfile | Select-Object Name,Enabled | Format-Table -AutoSize | Out-String) | Add-Content $p; '--- Antivirus status ---' | Add-Content $p; (Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated | Format-List | Out-String) | Add-Content $p; notepad $p"
+ENTER

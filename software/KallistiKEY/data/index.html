@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <script>if(location.hash==="#settings")document.documentElement.classList.add("route-pending");</script>
+  <title>KallistiKEY</title>
+  <link rel="stylesheet" href="/style.css?v=20261225-ui-polish-v3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="/kallistikey-mark.png?v=20261225-ui-polish-v3" alt="" aria-hidden="true" />
+      <div>
+        <div class="title brand-title">KallistiKEY</div>
+        <div class="subtitle">ΤΗΙ ΚΑΛΛΙΣΤΗΙ</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="navlink active" type="button" data-tab="dashboard">Home</button>
+      <button class="navlink" type="button" data-tab="settings">Settings</button>
+      <a class="navlink" href="/terminal.html">Terminal</a>
+    </nav>
+  </header>
+
+  <div class="tabshell">
+    <div class="tabbar" role="tablist" aria-label="Home sections">
+      <button class="tabbtn active" type="button" role="tab" aria-selected="true" aria-controls="stage" data-tab="dashboard">Dashboard</button>
+      <button class="tabbtn" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="scripts">Scripts</button>
+      <button class="tabbtn" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="library">Library</button>
+      <button class="tabbtn" type="button" role="tab" aria-selected="false" aria-controls="full" data-tab="logs">Logs</button>
+    </div>
+
+    <main class="stage" id="stage">
+      <div class="gl" aria-hidden="true"><div class="gauge" style="--h:70%"><span style="--h:70%"></span><span style="--h:45%"></span></div></div>
+      <div class="col left" id="colLeft"></div>
+      <div class="hero" id="hero" aria-label="KallistiKEY device — interactive 3D model">
+        <div class="viewport" id="viewport">
+          <canvas id="glcanvas" tabindex="0" aria-label="Interactive 3D KallistiKEY model. Drag to orbit, scroll to zoom, click a component for details."></canvas>
+          <div class="vp-tip" id="vpTip"></div>
+          <div class="vp-sheet" id="vpSheet" aria-live="polite"></div>
+          <div class="vp-tools">
+            <button class="vp-btn" data-vp="front" aria-label="Stand the model upright">Stand up</button>
+            <button class="vp-btn" data-vp="spin" aria-pressed="false">Spin</button>
+            <button class="vp-btn" data-vp="reset">Reset</button>
+          </div>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+        <span class="tag a">USB HID / KallistiKEY</span>
+        <span class="tag c" id="heroTag">SD · MSC · ch1</span>
+      </div>
+      <div class="col right" id="colRight"></div>
+      <div class="gl" aria-hidden="true"><div class="gauge go" style="--h:55%"><span style="--h:55%"></span><span style="--h:30%"></span></div></div>
+    </main>
+    <div class="grid full" id="full" hidden></div>
+  </div>
+
+  <footer class="footer"><span class="muted">KALLISTIKEY</span></footer>
+  <script src="/three.min.js?v=20261225-ui-polish-v3" defer></script>
+  <script src="/kallisti_model.js?v=20261225-ui-polish-v3" defer></script>
+  <script src="/viewer.js?v=20261225-ui-polish-v3" defer></script>
+  <script src="/index.js?v=20261225-ui-polish-v3" defer></script>
+</body>
+</html>

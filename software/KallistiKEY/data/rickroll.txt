@@ -1,0 +1,6 @@
+REM Open the supplied Rick Astley video in the default browser
+DELAY 1000
+GUI r
+DELAY 500
+STRING https://www.youtube.com/watch?si=W3iPtzQXD_X3-Quj&v=dQw4w9WgXcQ&feature=youtu.be
+ENTER
