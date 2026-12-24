@@ -104,6 +104,7 @@ KallistiKEY/
 ├── README.md                         # Whole-project overview (hardware + software)
 ├── LICENSE                           # KallistiKEY project license
 ├── hardware/
+│   ├── schematic.pdf
 │   └── fabrication/                  # Fabrication outputs, if included
 ├── software/
 │   └── KallistiKEY/                  # Firmware project and firmware README
@@ -114,7 +115,6 @@ KallistiKEY/
 │       ├── docs/
 │       └── tools/
 └── docs/
-    ├── schematic.pdf
     ├── bom/
     │   └── esp32_bad-usb.csv
     └── images/
