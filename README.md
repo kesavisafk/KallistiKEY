@@ -2,7 +2,7 @@
 
 KallistiKEY is a custom ESP32-S3 USB HID and removable-storage device — a compact USB-A device that can act as a keyboard, expose its microSD card over USB, and provide a Wi-Fi access point with a browser-based control panel for managing scripts. The project is conceptually inspired by [CiferTech's EvilDuck](https://github.com/cifertech/EvilDuck) and the broader BadUSB/USB HID payload-device concept. EvilDuck is a reference for the idea and project direction; KallistiKEY's hardware and core firmware are developed as this project's own implementation, not taken from EvilDuck's source tree.
 
-![KallistiKEY fully assembled](docs/images/render_3D(1).jpeg)
+![KallistiKEY fully assembled](docs/images/BAD_USB.png)
 
 ## The Apple of Discord
 
