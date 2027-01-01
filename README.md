@@ -106,6 +106,8 @@ The web interface and serial command interface can be used to manage supported s
 
 ![Schematic](docs/images/schematic.png)
 
+Full schematics are available in the [`/hardware`](hardware) folder and BOM in [`/docs`](docs) folder.
+
 ## Repository layout
 
 ```text
