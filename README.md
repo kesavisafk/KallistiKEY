@@ -106,12 +106,6 @@ The web interface and serial command interface can be used to manage supported s
 
 ![Schematic](docs/images/schematic.png)
 
-## PCB layout
-
-| Front layout | Back layout |
-|---|---|
-| ![Front layout](docs/images/front-layout.png) | ![Back layout](docs/images/back-layout.png) |
-
 ## Repository layout
 
 ```text
@@ -137,8 +131,8 @@ KallistiKEY/
         ├── front.png
         ├── back.png
         ├── schematic.png
-        ├── front-layout.png
-        └── back-layout.png
+        ├── BAD_USB.png
+        └── KALLISTIKEY_banner.png
 ```
 
 The repository-level `README.md` describes the complete project. The separate `software/KallistiKEY/README.md` documents only the firmware package. The schematic and PCB images above are provided as documentation and visual references.
