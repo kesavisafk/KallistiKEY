@@ -1,4 +1,0 @@
-READ loot.txt $data
-DEFAULTDELAY 80
-STRING Contents: $data
-ENTER
