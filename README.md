@@ -1,3 +1,18 @@
+![KallistiKEY banner](docs/images/KALLISTIKEY_banner.png)
+
+<p align="center">
+  <a href="https://github.com/kesavisafk/KallistiKEY"><img src="https://img.shields.io/badge/kesavisafk-KallistiKEY-5FAF5F?logo=github&logoColor=white&labelColor=555555" alt="Repo"></a>&nbsp;&nbsp;
+  <a href="https://github.com/kesavisafk/KallistiKEY/stargazers"><img src="https://img.shields.io/github/stars/kesavisafk/KallistiKEY?style=social" alt="Stars"></a>&nbsp;&nbsp;
+  <a href="https://github.com/kesavisafk/KallistiKEY/forks"><img src="https://img.shields.io/github/forks/kesavisafk/KallistiKEY?style=social" alt="Forks"></a>&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/ESP32--S3-WiFi%20%2B%20USB%20HID-5FAF5F?logo=espressif&logoColor=white&labelColor=555555" alt="Hardware">&nbsp;&nbsp;
+    <a href="https://github.com/kesavisafk/KallistiKEY/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/license-MIT-5FAF5F?labelColor=555555" alt="License"></a>&nbsp;&nbsp;
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/kesaaavvv/"><img src="https://img.shields.io/badge/Instagram-5FAF5F?logo=instagram&logoColor=white" alt="Instagram"></a>&nbsp;&nbsp;
+    <a href="in/kesav-krishna-51134837b"><img src="https://img.shields.io/badge/LinkedIn-5FAF5F?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMiAwaDIwcTIgMCAyIDJ2MjBxMCAyLTIgMkgycS0yIDAtMi0yVjJxMC0yIDItMnpNMy41IDl2MTJoNFY5ek01LjUgM2EyLjMgMi4zIDAgMSAwIC4wMSAwek0xMCA5djEyaDR2LTZjMC0zIDMtMyAzIDB2Nmg0di03YzAtNi01LTYtNy0zVjl6Ii8%2BPC9zdmc%2B" alt="LinkedIn"></a>
+</p>
+
 # KallistiKEY
 
 KallistiKEY is a custom ESP32-S3 USB HID and removable-storage device — a compact USB-A device that can act as a keyboard, expose its microSD card over USB, and provide a Wi-Fi access point with a browser-based control panel for managing scripts. The project is conceptually inspired by [CiferTech's EvilDuck](https://github.com/cifertech/EvilDuck) and the broader BadUSB/USB HID payload-device concept. EvilDuck is a reference for the idea and project direction; KallistiKEY's hardware and core firmware are developed as this project's own implementation, not taken from EvilDuck's source tree.
