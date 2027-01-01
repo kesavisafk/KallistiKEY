@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://www.instagram.com/kesaaavvv/"><img src="https://img.shields.io/badge/Instagram-5FAF5F?logo=instagram&logoColor=white" alt="Instagram"></a>&nbsp;
-    <a href="mailto:kesav07k@gmail.com"><img src="https://img.shields.io/badge/Email-5FAF5F?logo=gmail&logoColor=white" alt="Email"></a>&nbsp;
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kesav07k@gmail.com"><img src="https://img.shields.io/badge/Email-5FAF5F?logo=gmail&logoColor=white" alt="Email"></a>&nbsp;
   <a href="https://www.linkedin.com/in/kesav-krishna-51134837b/"><img src="https://img.shields.io/badge/LinkedIn-5FAF5F?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMiAwaDIwcTIgMCAyIDJ2MjBxMCAyLTIgMkgycS0yIDAtMi0yVjJxMC0yIDItMnpNMy41IDl2MTJoNFY5ek01LjUgM2EyLjMgMi4zIDAgMSAwIC4wMSAwek0xMCA5djEyaDR2LTZjMC0zIDMtMyAzIDB2Nmg0di03YzAtNi01LTYtNy0zVjl6Ii8%2BPC9zdmc%2B" alt="LinkedIn"></a>
 </p>
 
@@ -65,7 +65,7 @@ See [`software/KallistiKEY/README.md`](software/KallistiKEY/README.md) for firmw
 | Property | Detail |
 |---|---|
 | MCU | ESP32-S3-WROOM-1 |
-| Connectivity | Wi-Fi, Bluetooth LE |
+| Connectivity | Wi-Fi |
 | USB | Native USB (no USB-to-serial chip) |
 | Connector | USB-A plug, on-board |
 | ESD protection | USBLC6-2SC6 |
@@ -92,14 +92,13 @@ See [`software/KallistiKEY/README.md`](software/KallistiKEY/README.md) for firmw
 
 ## Device modes
 
-KallistiKEY's firmware supports combinations of HID keyboard and SD-backed USB mass-storage behavior. Storage availability depends on the SD card being mounted and the MSC interface being registered at boot.
+KallistiKEY's firmware supports combinations of HID keyboard and SD-backed USB mass-storage behavior. Storage availability depends on the SD card being mounted and the MSC interface being registered at boot. If an SD card is available, KallistiKEY boots in **HID + Storage** mode, exposing both the USB keyboard (HID) and mass storage (MSC) interfaces. Without an SD card, it boots in **HID only** mode.
 
 | Mode | Description |
 |---|---|
 | HID only | Exposes keyboard functionality without making the SD card available as USB mass storage. |
 | Storage only | Exposes the SD card as USB mass storage while HID output is disabled. |
 | HID + Storage | Enables keyboard and SD-backed storage interfaces together when both are available. |
-| Off | Disables HID output and requests storage removal. |
 
 The web interface and serial command interface can be used to manage supported settings and modes. See the firmware documentation for limitations and setup details.
 
