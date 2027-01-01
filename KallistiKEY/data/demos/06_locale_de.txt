@@ -1,4 +1,0 @@
-LOCALE DE
-DEFAULTDELAY 100
-STRING Gruesse von KallistiKEY - ae oe ue ss
-ENTER
