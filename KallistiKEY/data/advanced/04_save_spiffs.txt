@@ -1,0 +1,3 @@
+VAR $tag = lab-test
+SAVE loot.txt STRING run:$tag at line end
+ENTER
