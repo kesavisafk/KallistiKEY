@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://buymeacoffee.com/kesavisafk"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kesavisafk&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="50"></a>
+  <a href="https://buymeacoffee.com/kesavisafk"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kesavisafk&button_colour=58a55c&font_colour=000000&font_family=Bree&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee" height="50"></a>
 </p>
 
 # KallistiKEY
