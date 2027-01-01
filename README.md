@@ -9,9 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.instagram.com/kesaaavvv/"><img src="https://img.shields.io/badge/Instagram-5FAF5F?logo=instagram&logoColor=white" alt="Instagram"></a>&nbsp;
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kesav07k@gmail.com"><img src="https://img.shields.io/badge/Email-5FAF5F?logo=gmail&logoColor=white" alt="Email"></a>&nbsp;
-  <a href="https://www.linkedin.com/in/kesav-krishna-51134837b/"><img src="https://img.shields.io/badge/LinkedIn-5FAF5F?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMiAwaDIwcTIgMCAyIDJ2MjBxMCAyLTIgMkgycS0yIDAtMi0yVjJxMC0yIDItMnpNMy41IDl2MTJoNFY5ek01LjUgM2EyLjMgMi4zIDAgMSAwIC4wMSAwek0xMCA5djEyaDR2LTZjMC0zIDMtMyAzIDB2Nmg0di03YzAtNi01LTYtNy0zVjl6Ii8%2BPC9zdmc%2B" alt="LinkedIn"></a>
+  <a href="https://buymeacoffee.com/kesavisafk"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kesavisafk&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="50"></a>
 </p>
 
 # KallistiKEY
