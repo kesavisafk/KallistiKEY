@@ -2,9 +2,6 @@
 #include <WiFi.h>
 #include <esp_system.h>
 
-// KallistiKEY uses TinyUSB composite HID + MSC interfaces. On ESP32-S3,
-// build this project in USB-OTG (TinyUSB) mode, not Hardware CDC/JTAG.
-// USB-OTG and USB-Serial/JTAG share the native USB PHY on this chip.
 #if !defined(ARDUINO_USB_MODE)
   #error "KallistiKEY requires ESP32-S3 USB-OTG (TinyUSB) mode."
 #elif ARDUINO_USB_MODE != 0
@@ -68,15 +65,12 @@ void setup() {
   delay(120);
   status_indicator::setColor(0, 0, 40);
 
-  // Mount storage and load settings before starting either USB or Wi-Fi.
   file_storage::begin();
   if (!resource_store::installToSpiffs()) {
     diagnostics::error("Bundled data install failed; check the SPIFFS partition size");
   }
   device_settings::load();
 
-  // Register every TinyUSB interface before USB.begin(). The SD-backed MSC
-  // interface must exist before the USB device descriptor set is finalized.
   usb_mass_storage::registerOnly();
   keyboard_layout::begin();
   usb_mode_manager::begin();
@@ -85,15 +79,9 @@ void setup() {
   applyIdleLedColor();
   serial_console::begin();
 
-  // Start the AP and HTTP server before exposing the USB device to the host.
-  // This lets the Wi-Fi radio finish its initial bring-up before the host sees
-  // the composite HID+MSC device, avoiding an apparent second enumeration
-  // caused by a reset during the initial AP startup/power transient.
   control_server::begin();
   delay(300);
 
-  // Starts TinyUSB exactly once, after HID and MSC interfaces are registered
-  // and after the Wi-Fi AP has started.
   usb_hid_device::begin();
 
   if (device_settings::autorunEnabled()) {

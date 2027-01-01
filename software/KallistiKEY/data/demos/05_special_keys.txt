@@ -1,4 +1,3 @@
-REM Special keys smoke test (run in an empty editor)
 DEFAULTDELAY 80
 STRING test keys:
 TAB

@@ -1,4 +1,3 @@
-REM Open PowerShell window
 DEFAULTDELAY 100
 GUI r
 DELAY 500

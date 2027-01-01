@@ -1,4 +1,3 @@
-REM WHILE loop — runs until $flag cleared (no math in VAR)
 VAR $flag = 1
 WHILE $flag
   STRING *

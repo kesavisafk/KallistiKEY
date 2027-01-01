@@ -1,4 +1,3 @@
-# Downloads keyboard-layout headers into ../src/locale/
 $base = "https://raw.githubusercontent.com/SpacehuhnTech/WiFiDuck/master/atmega_duck"
 $dest = Join-Path $PSScriptRoot "..\src\locale"
 New-Item -ItemType Directory -Force -Path $dest | Out-Null

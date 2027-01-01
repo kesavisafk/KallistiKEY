@@ -2,7 +2,7 @@
 
 KallistiKEY is an ESP32-S3 firmware implementation for a USB HID and removable-storage device. It combines a Wi-Fi access point, a browser-based control panel, microSD-backed USB mass storage, internal SPIFFS resources, and a script interpreter.
 
-> **Attribution:** KallistiKEY is a modified derivative of [CiferTech/EvilDuck](https://github.com/cifertech/EvilDuck). It also includes keyboard-layout material based on [SpacehuhnTech/WiFiDuck](https://github.com/SpacehuhnTech/WiFiDuck) and the bundled [three.js](https://threejs.org/) library.
+> **Inspiration:** KallistiKEY is an independent ESP32-S3 implementation conceptually inspired by [CiferTech's EvilDuck](https://github.com/cifertech/EvilDuck) and the broader USB HID payload-device concept. EvilDuck is a conceptual reference for the device idea; its firmware and hardware source tree are not the KallistiKEY implementation. KallistiKEY bundles the [Three.js](https://threejs.org/) runtime for its 3D viewer and includes an optional keyboard-layout update utility that retrieves layout files from [SpacehuhnTech/WiFiDuck](https://github.com/SpacehuhnTech/WiFiDuck).
 
 ## Project layout
 
@@ -15,7 +15,7 @@ KallistiKEY/
 │   ├── payload_engine.*     # Script execution engine
 │   ├── command_dispatch.*   # HID command processing
 │   ├── usb_*.{cpp,h}        # USB HID, mode management, and MSC
-│   ├── file_storage.*       # SPIFFS/SD storage abstraction
+│   ├── file_storage.*       # SPIFFS script/file storage and SD readiness reporting
 │   ├── control_server.*     # Wi-Fi AP and HTTP/WebSocket server
 │   ├── resource_store.*     # Embedded-resource installation
 │   ├── bundled_resources.h  # Generated resource bundle; do not edit manually
@@ -45,21 +45,23 @@ The Arduino build compiles the sketch entry point and the firmware modules under
 - `data/` is the canonical source tree for web assets and bundled examples.
 - `src/bundled_resources.h` is generated from every regular file under `data/`.
 - On first boot or after a bundle update, the firmware installs the bundled files into internal SPIFFS.
-- The physical microSD card is separate and is used for user files and optional USB MSC exposure.
-- The bundle generator enforces the SPIFFS relative-path length limit documented in [`docs/DEVICE_MODEL_ASSETS.md`](docs/DEVICE_MODEL_ASSETS.md).
+- The physical microSD card is initialized for KallistiKEY's USB mass-storage (MSC) interface. The firmware uses the card's sector information and raw-sector read/write callbacks to expose it to the connected host; it does not use the SD filesystem for file-level script or directory operations.
+- SD file management is performed by the host computer through USB MSC. KallistiKEY does not list, read, create, write, import, export, run, rename, or delete individual files on the SD card. Hiding or disabling MSC does not make the SD card available as a firmware script store.
+- Firmware startup does not create `/scripts` or `/examples` directories on the SD card, format it, or copy bundled resources to it. Existing SD-card contents are left for the host computer to manage.
+- Bundled and user-uploaded scripts are stored in internal SPIFFS. The bundle generator enforces the SPIFFS relative-path length limit documented in [`docs/DEVICE_MODEL_ASSETS.md`](docs/DEVICE_MODEL_ASSETS.md).
 
 ## Web control panel
 
 The local access-point interface provides:
 
 - **Dashboard:** device and connection status, plus the 3D device viewer.
-- **Scripts:** root-level script management, including upload, edit, save, run, and delete operations.
-- **Library:** bundled example payloads organized by category.
+- **Scripts:** lists the four approved root-level SPIFFS script names when present and direct `.txt` or `.duck` files in SPIFFS `examples/`. Browser uploads are written to internal SPIFFS under `/examples/`; the Script Editor loads and saves SPIFFS scripts only.
+- **Library:** presents bundled and user-managed SPIFFS scripts organized into `examples/`, `advanced/`, `demos/`, and `windows/`. The physical SD card is not a Library or Scripts source.
 - **Settings:** access-point, autorun, and device-interface settings supported by the firmware.
 - **Logs:** execution and activity history.
 - **Terminal:** browser-based command interface.
 
-Available actions depend on the current storage state, USB mode, and firmware configuration. The physical SD card remains separate from bundled SPIFFS resources.
+Available USB interface actions depend on the current device state and firmware configuration. SPIFFS is the only storage used by the Scripts tab, Library, Script Editor, autorun selection, and firmware-side file commands. The physical SD card is reserved for USB MSC: use the connected host computer's file manager to create, copy, edit, or delete files on it. The firmware does not provide an alternate SD file-management path when MSC is hidden or disabled.
 
 ## Keyboard layouts
 

@@ -17,7 +17,6 @@
 
 #include <WiFi.h>
 #include <SPIFFS.h>
-#include <SD.h>
 #include <ESPAsyncWebServer.h>
 #include <Update.h>
 #include <esp_system.h>
@@ -31,6 +30,7 @@ static File uploadFile;
 static bool uploadRejected = false;
 static bool fwUpdateOk = false;
 static AsyncWebSocketClient *activeWsClient = nullptr;
+static uint32_t bootSessionToken = 0;
 
 static bool checkAuth(AsyncWebServerRequest *req) {
   String pw = device_settings::getWebPassword();
@@ -53,7 +53,19 @@ static bool isScriptFile(const String &filename) {
 }
 
 static String scriptBaseName(const String &name) {
-  if (name.startsWith("sd:") || name.startsWith("SD:")) return name.substring(3);
+  return name;
+}
+
+static String uploadBaseName(const String &rawName) {
+  String name = rawName;
+  name.replace('\\', '/');
+  const int slash = name.lastIndexOf('/');
+  if (slash >= 0) name = name.substring(slash + 1);
+  name.trim();
+  for (size_t i = 0; i < name.length(); ++i) {
+    const char c = name[i];
+    if (c == ' ' || c == '\t' || c == '\r' || c == '\n') name.setCharAt(i, '_');
+  }
   return name;
 }
 
@@ -106,8 +118,7 @@ static bool loadScriptBody(const String &filename, String &body, String &err, in
 
 static void handleListScripts(AsyncWebServerRequest *req) {
   if (!checkAuth(req)) { sendAuthRequired(req); return; }
-  bool includeSd = req->hasParam("include_sd") && req->getParam("include_sd")->value() == "1";
-  req->send(200, "application/json", file_storage::listAllScriptsJson(includeSd));
+  req->send(200, "application/json", file_storage::listAllScriptsJson());
 }
 
 static void handleLibrary(AsyncWebServerRequest *req) {
@@ -156,32 +167,20 @@ static void handleDeleteScript(AsyncWebServerRequest *req) {
     req->send(400, "text/plain", "Invalid script name");
     return;
   }
-  if (ref.volume == file_storage::Volume::SD && usb_mass_storage::active()) {
-    req->send(409, "text/plain", "Disable MSC before deleting a script from the SD card.");
-    return;
-  }
-  if (ref.volume == file_storage::Volume::SD && !sd_interface::ready()) {
-    req->send(409, "text/plain", "Enable the SD interface and make sure the card is mounted before deleting this script.");
-    return;
-  }
   if (!file_storage::exists(ref)) {
     req->send(404, "text/plain", "Not found");
     return;
   }
   if (!file_storage::remove(ref)) {
-    req->send(500, "text/plain", "Delete failed. Check storage availability and disable MSC if the file is on SD.");
+    req->send(500, "text/plain", "SPIFFS delete failed.");
     return;
   }
   if (file_storage::exists(ref)) {
     req->send(500, "text/plain", "Delete was not confirmed by the filesystem.");
     return;
   }
-  if (ref.volume == file_storage::Volume::SPIFFS) {
-    // Prevent bundled examples from being silently reinstalled on the next
-    // boot. A new firmware bundle version makes updated examples available.
-    if (!resource_store::markScriptDeleted(ref.path)) {
-      diagnostics::warn(String("Deleted script but could not persist its bundle tombstone: ") + ref.display);
-    }
+  if (!resource_store::markScriptDeleted(ref.path)) {
+    diagnostics::warn(String("Deleted script but could not persist its bundle tombstone: ") + ref.display);
   }
   req->send(200, "text/plain", "Deleted " + ref.display);
 }
@@ -275,10 +274,13 @@ static void handleSaveSettings(AsyncWebServerRequest *req) {
     }
     if (scriptName.length()) {
       file_storage::Ref ref;
-      if (!file_storage::resolveScript(scriptName, ref)) {
-        req->send(404, "text/plain", "Script not found");
+      if (!file_storage::resolveScriptForLoad(scriptName, ref)) {
+        req->send(404, "text/plain", "Script not found in internal SPIFFS");
         return;
       }
+      // Persist the canonical SPIFFS path so autorun remains unambiguous
+      // even when the user entered only the visible filename.
+      scriptName = ref.display;
     }
     device_settings::setAutorun(scriptName);
   }
@@ -344,38 +346,25 @@ static void onUpload(AsyncWebServerRequest *request, String filename, size_t ind
       return;
     }
     uploadRejected = false;
-    if (!isSafeScriptName(filename)) {
+    const String safeName = uploadBaseName(filename);
+    if (!isSafeScriptName(safeName)) {
       uploadRejected = true;
       request->send(400, "text/plain", "Invalid script name");
       return;
     }
-    file_storage::Ref ref;
+
     if (wantsSdStorage(request)) {
-      if (usb_mass_storage::active()) {
-        uploadRejected = true;
-        request->send(409, "text/plain", "Disable MSC before uploading to the SD card");
-        return;
-      }
-      if (!sd_interface::ready()) {
-        uploadRejected = true;
-        request->send(409, "text/plain", "Enable the SD interface and make sure a card is mounted before uploading");
-        return;
-      }
-      if (!file_storage::parseRef("sd:scripts/" + scriptBaseName(filename), ref)) {
-        uploadRejected = true;
-        request->send(400, "text/plain", "SD not available");
-        return;
-      }
-#if SD_ENABLED
-      uploadFile = SD.open(ref.path, FILE_WRITE);
-#else
       uploadRejected = true;
-      request->send(400, "text/plain", "SD disabled");
+      request->send(400, "text/plain", "SD uploads are disabled. Use USB mass storage to copy files to the microSD card.");
       return;
-#endif
-    } else {
-      uploadFile = SPIFFS.open("/" + scriptBaseName(filename), FILE_WRITE);
     }
+    const String examplesPath = String("examples/") + safeName;
+    if (!SPIFFS.exists("/examples") && !SPIFFS.mkdir("/examples")) {
+      uploadRejected = true;
+      request->send(500, "text/plain", "Could not create internal examples folder");
+      return;
+    }
+    uploadFile = SPIFFS.open("/" + examplesPath, FILE_WRITE);
     if (!uploadFile) {
       uploadRejected = true;
       request->send(500, "text/plain", "Open failed");
@@ -431,6 +420,12 @@ static const char *currentResetReasonName() {
     case ESP_RST_SDIO: return "SDIO";
     default: return "OTHER";
   }
+}
+
+static void handleSession(AsyncWebServerRequest *req) {
+
+  String token = String(static_cast<unsigned long>(bootSessionToken), HEX);
+  req->send(200, "application/json", String("{\"bootSession\":\"") + token + "\"}");
 }
 
 static void handleStatus(AsyncWebServerRequest *req) {
@@ -557,40 +552,28 @@ static void handleSaveScript(AsyncWebServerRequest *req) {
   }
   String filename = req->getParam("name", true)->value();
   filename.trim();
+
+  const bool explicitSdPath = filename.startsWith("sd:") || filename.startsWith("SD:") ||
+                              filename.startsWith("/sd/") || filename.startsWith("sd/");
+  if (wantsSdStorage(req) || explicitSdPath) {
+    req->send(400, "text/plain", "The Script Editor saves only to internal SPIFFS. Use USB mass storage to manage files on the microSD card.");
+    return;
+  }
   if (!isSafeScriptName(filename)) {
     req->send(400, "text/plain", "Invalid script name");
     return;
   }
   file_storage::Ref ref;
-  if (wantsSdStorage(req)) {
-    if (usb_mass_storage::active()) {
-      req->send(409, "text/plain", "Disable MSC before saving scripts to the SD card");
-      return;
-    }
-    if (!sd_interface::ready()) {
-      req->send(409, "text/plain", "Enable the SD interface and make sure a card is mounted before saving");
-      return;
-    }
-    String sdName = filename;
-    if (!sdName.startsWith("sd:") && !sdName.startsWith("SD:")) {
-      sdName = "sd:" + scriptBaseName(filename);
-    }
-    if (!parseScriptParam(sdName, ref)) {
-      req->send(400, "text/plain", "SD not available");
-      return;
-    }
-  } else {
-    if (!parseScriptParam(filename, ref)) {
-      req->send(400, "text/plain", "Invalid name");
-      return;
-    }
+  if (!parseScriptParam(filename, ref) || ref.volume != file_storage::Volume::SPIFFS) {
+    req->send(400, "text/plain", "The Script Editor saves only to internal SPIFFS.");
+    return;
   }
   String content = req->getParam("content", true)->value();
   if (!file_storage::writeFile(ref, content)) {
-    req->send(500, "text/plain", "Write failed");
+    req->send(500, "text/plain", "SPIFFS write failed");
     return;
   }
-  req->send(200, "text/plain", "Saved to " + ref.display);
+  req->send(200, "text/plain", "Saved to internal SPIFFS: " + ref.display);
 }
 
 static void handleSendLine(AsyncWebServerRequest *req) {
@@ -684,8 +667,6 @@ static void handleSetMode(AsyncWebServerRequest *req) {
     return;
   }
 
-  // Hide MSC before changing SD availability so the USB host never owns a card
-  // whose firmware-side interface is being switched off.
   if (!sdOn) usb_mode_manager::setStorage(false);
   sd_interface::setEnabled(sdOn);
 
@@ -698,7 +679,7 @@ static void handleSetMode(AsyncWebServerRequest *req) {
 
 static void factoryResetWorker(void *parameter) {
   (void)parameter;
-  vTaskDelay(pdMS_TO_TICKS(1200)); // allow the HTTP confirmation response to reach the browser
+  vTaskDelay(pdMS_TO_TICKS(1200));
   usb_mode_manager::setHidOnly();
   const bool filesystemOk = SPIFFS.format();
   const esp_err_t nvsResult = nvs_flash_erase();
@@ -716,8 +697,7 @@ static void handleFactoryReset(AsyncWebServerRequest *req) {
     req->send(409, "text/plain", "Stop the running script before factory reset");
     return;
   }
-  // Preserve the application/bootloader. Reset all user data in internal SPIFFS
-  // and NVS; the bundled UI/scripts are restored by embedded_data on next boot.
+
   BaseType_t created = xTaskCreate(factoryResetWorker, "factory-reset", 4096, nullptr, 1, nullptr);
   if (created != pdPASS) {
     req->send(500, "text/plain", "Could not start factory reset task");
@@ -788,6 +768,8 @@ static void handleStatic(AsyncWebServerRequest *req) {
 namespace control_server {
 
 void begin() {
+  bootSessionToken = esp_random();
+  if (bootSessionToken == 0) bootSessionToken = 1;
   WiFi.mode(WIFI_AP);
   int hidden = device_settings::getHiddenAp() ? 1 : 0;
   WiFi.softAP(device_settings::getSSID().c_str(),
@@ -798,6 +780,7 @@ void begin() {
   diagnostics::info("AP SSID: " + device_settings::getSSID());
   diagnostics::info("AP IP: " + WiFi.softAPIP().toString());
 
+  server.on("/session", HTTP_GET, handleSession);
   server.on("/list", HTTP_GET, handleListScripts);
   server.on("/library", HTTP_GET, handleLibrary);
   server.on("/exec/log", HTTP_GET, handleExecLog);
@@ -816,7 +799,7 @@ void begin() {
   server.on("/settings", HTTP_POST, handleSaveSettings);
   server.on("/send", HTTP_POST, handleSendLine);
   server.on("/upload", HTTP_POST,
-            [](AsyncWebServerRequest *request) { /* handled in onUpload */ },
+            [](AsyncWebServerRequest *request) {   },
             onUpload);
   server.on("/update", HTTP_POST,
             [](AsyncWebServerRequest *request) {

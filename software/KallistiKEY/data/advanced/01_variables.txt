@@ -1,4 +1,3 @@
-REM VAR and $ expansion in STRING
 VAR $name = KallistiKEY
 VAR $ver = S3
 DEFAULTDELAY 80

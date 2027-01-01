@@ -1,4 +1,3 @@
-REM Switch keyboard layout to German then type umlauts
 LOCALE DE
 DEFAULTDELAY 100
 STRING Gruesse von KallistiKEY - ae oe ue ss

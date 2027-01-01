@@ -1,4 +1,3 @@
-REM Open Windows Settings
 DEFAULTDELAY 100
 GUI r
 DELAY 400

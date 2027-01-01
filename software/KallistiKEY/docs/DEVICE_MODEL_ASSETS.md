@@ -30,7 +30,7 @@ The generated bundle hash is used by the firmware to detect a changed resource b
 
 ## Flash and filesystem sizing
 
-The current source bundle contains approximately 481,036 bytes of files before SPIFFS filesystem overhead. The compiled application also needs room in the selected app partition. The project configuration uses the **Huge APP** partition option for a 4 MB ESP32-S3 build, but partition sizes can vary with the installed ESP32 board package and local partition CSV files.
+The current source bundle contains approximately 479,135 bytes of files before SPIFFS filesystem overhead. The compiled application also needs room in the selected app partition. The project configuration uses the **Huge APP** partition option for a 4 MB ESP32-S3 build, but partition sizes can vary with the installed ESP32 board package and local partition CSV files.
 
 Before flashing, verify the selected partition table provides enough space for both the compiled application and the bundled SPIFFS resources, including filesystem overhead and room for user-created scripts. A local `partitions.csv` in the sketch folder may override the Arduino IDE menu selection. Remove or update a stale local partition file if it does not match the intended layout.
 

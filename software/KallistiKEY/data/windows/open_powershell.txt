@@ -1,4 +1,3 @@
-REM Windows — PowerShell from Run (Win10/11)
 DEFAULTDELAY 100
 GUI r
 DELAY 400

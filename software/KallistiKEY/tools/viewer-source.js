@@ -1,4 +1,3 @@
-/* ===================== 3D device viewer ===================== */
 const viewer=(()=>{
   const T=window.THREE;
   const host=document.getElementById('viewport');
@@ -50,7 +49,6 @@ const viewer=(()=>{
   syncTouchAction();
   window.addEventListener('resize',syncTouchAction);
 
-  /* wheel zoom: magnitude-aware, cursor-anchored, much stronger per notch than OrbitControls */
   const dollyTo=(k,cx,cy)=>{
     if(tw) tw=null;
     const off=new T.Vector3().subVectors(camera.position,controls.target);
@@ -77,7 +75,6 @@ const viewer=(()=>{
     dollyTo(Math.exp(d*0.0020),e.clientX,e.clientY);
   },{passive:false,capture:true});
 
-  /* ---------- model ---------- */
   let mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
   parts.forEach(p=>{for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],p.center[k]-p.size[k]/2); mx[k]=Math.max(mx[k],p.center[k]+p.size[k]/2);}});
   const ctr=new T.Vector3((mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2);
@@ -98,7 +95,6 @@ const viewer=(()=>{
   const texFront=loadTex(window.KALLISTI_TEX.front);
   const texBack=loadTex(window.KALLISTI_TEX.back);
 
-  /* split one mesh into body / terminal triangles so small parts read correctly */
   function splitTriangles(geom,p){
     const pos=geom.attributes.position.array, out=[[],[]];
     const sw=/^SW_SPST/.test(p.cls);
@@ -198,7 +194,6 @@ const viewer=(()=>{
     }
   });
 
-  // soft halo behind the device
   function halo(){
     const c=document.createElement('canvas'); c.width=c.height=256;
     const x=c.getContext('2d');
@@ -215,7 +210,6 @@ const viewer=(()=>{
   const haloSp=new T.Sprite(haloMat); haloSp.scale.set(58,58,1); haloSp.renderOrder=-10;
   haloSp.position.set(ctr.x,ctr.y,ctr.z-6); scene.add(haloSp);
 
-  /* floor rings under the device (crisp vector geometry instead of CSS) */
   const baseY=mn[1]+1.8;
   const base=new T.Group();
   base.position.set(ctr.x,baseY,0);
@@ -229,8 +223,6 @@ const viewer=(()=>{
   baseGlow.renderOrder=-9; base.add(baseGlow);
   scene.add(base);
 
-
-  /* ---------- state ---------- */
   let hover=-1, selected=null, sheetOpen=false, spinOn=false;
 
   function refreshLook(){
@@ -258,7 +250,6 @@ const viewer=(()=>{
     });
   }
 
-  /* ---------- camera ---------- */
   const DEF_DIR=new T.Vector3(0.46,0.13,1).normalize();
   const UP_DIR=new T.Vector3(0.05,0.02,1).normalize();
   const tmpBox=new T.Box3(), tmpV=new T.Vector3();
@@ -332,7 +323,6 @@ const viewer=(()=>{
     frameBox(box,dir,visibleH(),800);
   }
 
-  /* ---------- picking ---------- */
   const ray=new T.Raycaster();
   const ndc=new T.Vector2();
   let needPick=false, lastEv=null;
@@ -364,8 +354,7 @@ const viewer=(()=>{
 
   let down=null;
   let touchOnModel=false;
-  // On phones, OrbitControls should only capture a touch that starts on hardware.
-  // A touch beginning in empty canvas space remains available for native page scroll.
+
   canvas.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch'&&!pickAt(e.clientX,e.clientY)) e.stopImmediatePropagation();
   },true);
@@ -391,7 +380,6 @@ const viewer=(()=>{
   });
   controls.addEventListener('start',()=>{ controls.autoRotate=false; if(tip) tip.classList.remove('on'); });
 
-  /* ---------- inspector ---------- */
   const list=parts.filter(p=>!p.deco);
   function chipHTML(){
     return list.map(p=>`<button class="pi-chip${parts.indexOf(p)===selected?' on':''}" data-vp="part" data-i="${parts.indexOf(p)}">${p.label}</button>`).join('');
@@ -458,7 +446,6 @@ const viewer=(()=>{
     }
   });
 
-  /* ---------- resize & loop ---------- */
   function resize(){
     const w=host.clientWidth,h=host.clientHeight;
     if(!w||!h) return;

@@ -31,6 +31,14 @@ The firmware initializes the Wi-Fi access point before starting TinyUSB. The `/s
 
 USB-OTG and USB-Serial/JTAG share the ESP32-S3's native USB PHY. Select USB-OTG consistently and avoid changing USB controller ownership during runtime. The firmware registers its HID and MSC interfaces before starting the TinyUSB device stack.
 
+## SD card ownership
+
+The physical microSD card is reserved for USB mass storage. At startup, KallistiKEY initializes the SD interface and reads the card's sector geometry so it can register the custom MSC device. USB MSC callbacks transfer raw sectors using `SD.readRAW()` and `SD.writeRAW()`.
+
+KallistiKEY does not use the SD filesystem for file-level operations. It does not list, open, read, create, write, import, export, run, rename, or delete SD files. This restriction applies whether MSC is currently exposed or hidden. The web Scripts and Library views, Script Editor, autorun, and terminal file commands operate on SPIFFS only. Terminal SD commands and SD-prefixed file paths are rejected with a message directing the user to USB mass storage.
+
+Use the connected host computer to manage the SD card's files. Avoid accessing the same card through another device or interface while it is exposed over MSC. Hiding MSC does not enable firmware-side SD file management.
+
 ## Partition considerations
 
 The Huge APP option allocates more flash to the application at the expense of filesystem space. Verify the exact partition layout provided by the installed ESP32 board package and ensure the compiled application and the resource bundle both fit. A local `partitions.csv` in the sketch directory can override the menu-selected partition table.

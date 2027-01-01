@@ -1,4 +1,3 @@
-REM Opens Notepad and types a message (Windows)
 DEFAULTDELAY 100
 GUI r
 DELAY 600

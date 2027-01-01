@@ -1,5 +1,3 @@
-REM Windows - open PowerShell and show skull loading animation
-REM Stop it with Ctrl+C or close the terminal window.
 DEFAULTDELAY 35
 GUI r
 DELAY 450
@@ -10,7 +8,7 @@ STRINGLN $Host.UI.RawUI.WindowTitle = 'KallistiKEY Skull Loader'
 STRINGLN [Console]::CursorVisible = $false
 STRINGLN $frames = @()
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /   /    \   \
@@ -19,11 +17,11 @@ STRINGLN     |   |    |   |
 STRINGLN      \   '--'   /
 STRINGLN       '.      .'
 STRINGLN         '-..-'
-STRINGLN 
+STRINGLN
 STRINGLN          [          ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /   /    \   \
@@ -32,11 +30,11 @@ STRINGLN     |      ^     |
 STRINGLN      \   .___.  /
 STRINGLN       '.      .'
 STRINGLN         '-..-'
-STRINGLN 
+STRINGLN
 STRINGLN          [#         ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /   /    \   \
@@ -45,11 +43,11 @@ STRINGLN     |      ^     |
 STRINGLN      \   .___.  /
 STRINGLN       '.  | | .'
 STRINGLN         '-| |-'
-STRINGLN 
+STRINGLN
 STRINGLN          [##        ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /   /    \   \
@@ -58,11 +56,11 @@ STRINGLN     |     /|\    |
 STRINGLN      \   .___.  /
 STRINGLN       '.  | | .'
 STRINGLN         '-| |-'
-STRINGLN 
+STRINGLN
 STRINGLN          [###       ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -71,11 +69,11 @@ STRINGLN     |     /|\    |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN         '-| |-'
-STRINGLN 
+STRINGLN
 STRINGLN          [####      ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -84,11 +82,11 @@ STRINGLN     |     /|\    |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN         '-| |-'
-STRINGLN 
+STRINGLN
 STRINGLN          [#####     ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -97,11 +95,11 @@ STRINGLN     |    _/|\_   |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN         '-| |-'
-STRINGLN 
+STRINGLN
 STRINGLN          [######    ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -110,11 +108,11 @@ STRINGLN     |    _/|\_   |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN        _'-| |-'_
-STRINGLN 
+STRINGLN
 STRINGLN          [#######   ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -123,11 +121,11 @@ STRINGLN     |    _/|\_   |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN        _'-| |-'_
-STRINGLN 
+STRINGLN
 STRINGLN          [########  ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -136,11 +134,11 @@ STRINGLN     |   __/|\__  |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN      __'-| |-'__
-STRINGLN 
+STRINGLN
 STRINGLN          [######### ]
 STRINGLN '@
 STRINGLN $frames += @'
-STRINGLN 
+STRINGLN
 STRINGLN        .-""""-.
 STRINGLN      .'  .--.  '.
 STRINGLN     /  _/    \_  \
@@ -149,7 +147,7 @@ STRINGLN     |   __/|\__  |
 STRINGLN      \  \___/   /
 STRINGLN       '.  | | .'
 STRINGLN      __'-| |-'__
-STRINGLN 
+STRINGLN
 STRINGLN          [##########]
 STRINGLN '@
 STRINGLN try {

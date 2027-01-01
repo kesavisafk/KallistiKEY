@@ -5,12 +5,12 @@
 
 namespace file_storage {
 
-enum class Volume { SPIFFS, SD };
+enum class Volume { SPIFFS };
 
 struct Ref {
   Volume volume = Volume::SPIFFS;
-  String path;       // e.g. /payload.txt
-  String display;    // e.g. payload.txt or sd:payload.txt
+  String path;
+  String display;
 };
 
 bool begin();
@@ -30,10 +30,7 @@ bool resolveScript(const String &name, Ref &out);
 bool resolveScriptForLoad(const String &name, Ref &out);
 
 String listSpiffsScriptsJson();
-String listAllScriptsJson(bool includeSd = true);
-
+String listAllScriptsJson();
 String infoJson();
-bool copyToSpiffs(const Ref &fromSd, const String &spiffsName);
-bool copyToSd(const String &spiffsName, const Ref &toSd);
 
 }

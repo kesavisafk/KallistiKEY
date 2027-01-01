@@ -1,8 +1,7 @@
 #pragma once
 #include <pgmspace.h>
 
-static const char INDEX_HTML[] PROGMEM = R"rawliteral(
-<!doctype html>
+static const char INDEX_HTML[] PROGMEM = R"rawliteral(<!doctype html>
 <html>
 <head>
   <meta charset="utf-8" />
@@ -10,12 +9,12 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
   <meta name="color-scheme" content="dark light" />
   <script>if(location.hash==="#settings")document.documentElement.classList.add("route-pending");</script>
   <title>KallistiKEY</title>
-  <link rel="stylesheet" href="/style.css?v=20261225-ui-polish-v3" />
+  <link rel="stylesheet" href="/style.css?v=20270101-v22.6-sd-msc-only" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img class="brand-mark" src="/kallistikey-mark.png?v=20261221-functional-ui-v1" alt="" aria-hidden="true" />
+      <img class="brand-mark" src="/kallistikey-mark.png?v=20270101-v22.6-sd-msc-only" alt="" aria-hidden="true" />
       <div>
         <div class="title brand-title">KallistiKEY</div>
         <div class="subtitle">ΤΗΙ ΚΑΛΛΙΣΤΗΙ</div>
@@ -24,7 +23,7 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
     <nav class="nav" aria-label="Primary navigation">
       <button class="navlink active" type="button" data-tab="dashboard">Home</button>
       <button class="navlink" type="button" data-tab="settings">Settings</button>
-      <a class="navlink" href="/terminal.html">Terminal</a>
+      <button class="navlink" type="button" data-tab="terminal">Terminal</button>
     </nav>
   </header>
 
@@ -58,24 +57,37 @@ static const char INDEX_HTML[] PROGMEM = R"rawliteral(
       <div class="gl" aria-hidden="true"><div class="gauge go" style="--h:55%"><span style="--h:55%"></span><span style="--h:30%"></span></div></div>
     </main>
     <div class="grid full" id="full" hidden></div>
+    <div class="terminal-content" id="terminalPane" hidden>
+      <section class="sec terminal-section">
+        <h3>Terminal</h3>
+        <div class="card terminal-card">
+          <div class="terminal-screen">
+            <pre id="inlineTerminalOut" class="term" aria-live="polite">KallistiKEY terminal – type help for commands
+</pre>
+          </div>
+          <div class="terminal-command">
+            <input class="input mono" id="inlineTerminalCmd" placeholder="help" autocomplete="off" aria-label="Terminal command" />
+          </div>
+          <div class="hint terminal-hint">Try: help, status, ls, whoami, clear</div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <footer class="footer"><span class="muted">KALLISTIKEY</span></footer>
-  <script src="/three.min.js?v=20261221-functional-ui-v1" defer></script>
-  <script src="/kallisti_model.js?v=20261221-functional-ui-v1" defer></script>
-  <script src="/viewer.js?v=20261221-functional-ui-v1" defer></script>
-  <script src="/index.js?v=20261221-functional-ui-v1" defer></script>
+  <script src="/three.min.js?v=20270101-v22.6-sd-msc-only" defer></script>
+  <script src="/kallisti_model.js?v=20270101-v22.6-sd-msc-only" defer></script>
+  <script src="/viewer.js?v=20270101-v22.6-sd-msc-only" defer></script>
+  <script src="/index.js?v=20270101-v22.6-sd-msc-only" defer></script>
 </body>
 </html>
 )rawliteral";
 
-static const char SETTINGS_HTML[] PROGMEM = R"rawliteral(
-<!doctype html>
+static const char SETTINGS_HTML[] PROGMEM = R"rawliteral(<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/index.html#settings"><title>KallistiKEY Settings</title></head><body><p>Opening Settings… <a href="/index.html#settings">Continue</a></p><script>location.replace('/index.html#settings');</script></body></html>
 )rawliteral";
 
-static const char TERMINAL_HTML[] PROGMEM = R"rawliteral(
-<!doctype html>
+static const char TERMINAL_HTML[] PROGMEM = R"rawliteral(<!doctype html>
 <html>
 <head>
   <meta charset="utf-8"/>
@@ -128,8 +140,7 @@ static const char TERMINAL_HTML[] PROGMEM = R"rawliteral(
 </html>
 )rawliteral";
 
-static const char ERROR404_HTML[] PROGMEM = R"rawliteral(
-<!doctype html>
+static const char ERROR404_HTML[] PROGMEM = R"rawliteral(<!doctype html>
 <html>
 <head>
   <meta charset="utf-8"/>
@@ -161,9 +172,7 @@ static const char ERROR404_HTML[] PROGMEM = R"rawliteral(
 </html>
 )rawliteral";
 
-static const char STYLE_CSS[] PROGMEM = R"rawliteral(
-
-html.route-pending body{visibility:hidden}
+static const char STYLE_CSS[] PROGMEM = R"rawliteral(html.route-pending body{visibility:hidden}
 :root{
   --bg0:#07090A; --bg1:#0B1010; --card:#0D1112; --cardb:rgba(92,255,177,.16);
   --orange:#5CFFB1; --orange-d:#2FBF83; --cyan:#5CFFB1; --red:#FF5A5A; --gold:#E6F2EE;
@@ -224,7 +233,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
 .gauge.go span{background:repeating-linear-gradient(0deg,var(--gold) 0 3px,transparent 3px 7px)}
 .gl small{color:var(--muted);writing-mode:vertical-rl;font-size:10px;letter-spacing:.2em}
 
-/* ---------- 3D hero ---------- */
 .hero{position:relative;height:720px;display:flex;justify-content:center;align-items:center;overflow:hidden}
 .viewport{position:absolute;inset:0;border-radius:20px;isolation:isolate;z-index:1}
 .viewport::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
@@ -279,7 +287,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
 @media(max-width:1100px){.stage{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1;order:-1;height:620px}}
 @media(max-width:640px){.stage{grid-template-columns:1fr}.wrap{padding:16px}.hero{height:520px}.vp-tools{bottom:34px}.vp-hint{font-size:9px}.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin:16px 0 2px}.pills::-webkit-scrollbar{display:none}.pill{flex:0 0 auto;font-size:13px;padding:8px 16px}.pi-h{padding:13px 15px 0 14px}.pi-body{padding:10px 15px 8px 14px}.pi-chips{padding:8px 15px 5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pi-chips::-webkit-scrollbar{display:none}.pi-nav{padding:12px 15px 17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* ===================== CYBERPUNK 2077 THEME LAYER ===================== */
+
 :root{
   --bg0:#0a0506; --bg1:#1d0f0f; --card:#17100f; --card2:#120b0b; --cardb:rgba(255,255,255,.07);
   --cyan:#30d9c8; --magenta:#e8483a; --acid:#f2c94c;
@@ -309,7 +317,6 @@ body::after{
 }
 .wrap{position:relative;z-index:1}
 
-/* ---------- header ---------- */
 .brand h1{font:700 20px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#fff;
   text-shadow:0 0 18px rgba(48,217,200,.45),0 0 2px rgba(48,217,200,.9)}
 .brand h1::after{content:'';display:inline-block;width:7px;height:7px;margin-left:9px;background:var(--magenta);
@@ -324,7 +331,6 @@ body::after{
   box-shadow:inset 0 -2px 0 var(--orange),0 0 18px rgba(226,103,43,.2)}
 .toplinks button.on::before{content:'';position:absolute;left:-1px;top:-1px;width:6px;height:6px;background:var(--magenta);box-shadow:0 0 8px var(--magenta)}
 
-/* ---------- nav pills ---------- */
 .pills{gap:8px;margin:20px 0 6px;border-bottom:1px solid rgba(48,217,200,.12);padding-bottom:10px}
 .pill{
   font:600 12px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--mutedl);
@@ -337,7 +343,6 @@ body::after{
   box-shadow:0 0 22px rgba(226,103,43,.4);font-weight:700}
 .pill.on:hover{color:#1b0c04}
 
-/* ---------- panels ---------- */
 .sec h3{
   font:600 11.5px var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--text);
   margin:0 0 10px;gap:9px;display:flex;align-items:center;flex-wrap:wrap;
@@ -364,7 +369,6 @@ body::after{
 .kv{border-top:1px solid rgba(255,255,255,.05);padding-top:12px}
 label.l{font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- chips ---------- */
 .chip{
   font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:0;
   padding:5px 10px;border:1px solid rgba(48,217,200,.45);color:var(--cyan);background:rgba(48,217,200,.07);
@@ -374,7 +378,6 @@ label.l{font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;
 .chip.idle{border-color:rgba(255,255,255,.14);color:var(--mutedl);background:rgba(255,255,255,.03)}
 .chip.on{border-color:var(--acid);color:var(--acid);background:rgba(252,238,10,.08)}
 
-/* ---------- controls ---------- */
 input,select,textarea{
   background:#120c0b;border:1px solid rgba(255,255,255,.12);border-radius:0;color:var(--text);
   font:13px var(--mono);padding:10px 12px;
@@ -399,18 +402,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acid);outl
 .hint a{color:var(--cyan)}
 .hint{font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
 
-/* ---------- list rows ---------- */
 .srow{background:linear-gradient(90deg,rgba(48,217,200,.06),rgba(21,21,29,.9) 40%);border:1px solid rgba(255,255,255,.08);
   border-left:2px solid rgba(48,217,200,.55);border-radius:0;padding:9px 12px;font-size:12px}
 .srow:hover{border-color:rgba(48,217,200,.35);border-left-color:var(--cyan);background:linear-gradient(90deg,rgba(48,217,200,.12),rgba(21,21,29,.95) 55%)}
 
-/* ---------- gauges ---------- */
 .gl small{font:600 9px var(--mono);letter-spacing:.28em;color:rgba(48,217,200,.6)}
 .gauge{opacity:.9}
 .gauge span{width:7px;background:repeating-linear-gradient(0deg,var(--cyan) 0 2px,transparent 2px 6px);filter:drop-shadow(0 0 4px rgba(48,217,200,.55))}
 .gauge.go span{background:repeating-linear-gradient(0deg,var(--acid) 0 2px,transparent 2px 6px);filter:drop-shadow(0 0 4px rgba(252,238,10,.45))}
 
-/* ---------- 3D hero ---------- */
 .viewport::before{
   background:
     radial-gradient(ellipse 55% 42% at 50% 40%,rgba(48,217,200,.10),transparent 70%),
@@ -436,7 +436,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acid);outl
 .vp-tip i{color:var(--magenta);margin-right:7px}
 .vp-hint{font:500 9px var(--mono);letter-spacing:.2em;color:rgba(119,119,130,.9)}
 
-/* ---------- inspector sheet ---------- */
 .vp-sheet{
   background:linear-gradient(180deg,rgba(16,16,23,.98),rgba(8,8,12,.99));
   border:1px solid rgba(48,217,200,.35);border-bottom:none;border-radius:0;
@@ -462,12 +461,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acid);outl
 .pi-nav{background:rgba(8,8,12,.99);border-top:1px solid rgba(48,217,200,.16);border-radius:0;
   font:600 10px var(--mono);letter-spacing:.14em;color:var(--muted)}
 
-/* ---------- footer / terminal ---------- */
 .foot{font:500 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(119,119,130,.85)}
 .termout,.logbox{background:#0d0807;border-color:rgba(48,217,200,.14)!important}
 .termout p{font-size:12px}
 
-/* ---------- scrollbars ---------- */
 *::-webkit-scrollbar{width:8px;height:8px}
 *::-webkit-scrollbar-track{background:#0a0506}
 *::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(48,217,200,.55),rgba(232,72,58,.4));border-radius:0}
@@ -482,18 +479,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acid);outl
 }
 @media(prefers-reduced-motion:reduce){body::after{display:none}}
 
-/* hint-style inline buttons */
 button.hint,button.hint:hover{background:none;border:none;border-bottom:1px dashed rgba(48,217,200,.55);color:var(--cyan);
   cursor:pointer;padding:0 1px;font:inherit;letter-spacing:.04em}
 button.hint:hover{color:#fff;border-bottom-color:var(--magenta)}
 
-/* stronger field definition */
 input,select,textarea{background:#110b0a;border-color:rgba(48,217,200,.18);box-shadow:inset 0 0 12px rgba(48,217,200,.04)}
 input:hover,select:hover,textarea:hover{border-color:rgba(48,217,200,.32)}
 input[type=file]{padding:8px 10px;font-size:11px}
 input[type=file]::file-selector-button{background:rgba(48,217,200,.14);border:1px solid rgba(48,217,200,.4);color:var(--cyan);
   font:700 10px var(--head);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;margin-right:10px;cursor:pointer}
-/* GRAPHITE / MINT — terminal-grade greyscale with a single mint accent */
+
 :root{
   --bg0:#070809; --bg1:#0C0F11; --card:#0F1214; --card2:#0B0E10; --cardb:rgba(255,255,255,.08);
   --cyan:#5CFFB1; --magenta:#8FA3AD; --acid:#FFB000; --orange:#5CFFB1; --orange-d:#2FBF83; --red:#FF5A5A; --gold:#FFB000;
@@ -528,7 +523,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 .vp-sheet{border-color:rgba(92,255,177,.3)}
 .gauge span{background:repeating-linear-gradient(0deg,var(--cyan) 0 2px,transparent 2px 6px);filter:drop-shadow(0 0 4px rgba(92,255,177,.45))}
 
-/* Firmware shell and secondary panels, styled to match the Graphite / Mint viewer. */
 html,body{min-height:100%;overflow-x:hidden}
 body{font-family:var(--sans,system-ui,-apple-system,"Segoe UI",sans-serif);color:var(--text,#E6F2EE)}
 .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px clamp(14px,2vw,28px);border-bottom:1px solid rgba(92,255,177,.14);background:rgba(7,9,10,.91);backdrop-filter:blur(14px)}
@@ -583,11 +577,9 @@ button.btn.ghost,.btn.ghost{background:transparent;border-color:rgba(255,255,255
 @media(prefers-reduced-motion:reduce){.scan{animation:none}}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan,#5CFFB1);outline-offset:2px}
 
-/* Phone touch pass-through and terminal inset spacing */
 #out.term{padding:20px 22px;line-height:1.65;border-radius:12px;}
 @media(max-width:700px){#glcanvas{touch-action:pan-y}#out.term{padding:18px 18px}}
 
-/* Collapsible Library groups — keep the viewer's existing graphite/mint row language. */
 .lib-folder{margin:0;padding:0;border:1px solid rgba(92,255,177,.16);border-left:2px solid rgba(92,255,177,.42);border-radius:9px;background:linear-gradient(135deg,rgba(92,255,177,.035),rgba(15,18,20,.88));overflow:hidden}
 .lib-folder summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 13px;color:var(--text,#E6F2EE);font:600 12px var(--mono,ui-monospace,monospace);cursor:pointer;user-select:none}
 .lib-folder summary::-webkit-details-marker{display:none}
@@ -597,7 +589,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .lib-items{margin:0;padding:8px;border-top:1px solid rgba(92,255,177,.12);gap:8px;background:rgba(0,0,0,.12)}
 .lib-items .li{margin:0}
 @media(max-width:700px){.vp-tools{top:40px;right:12px;left:auto;bottom:auto}}
-/* Screenshot-matched Graphite/Mint treatment across every panel and viewport. */
+
 .brand h1,.brand-stack h1,.title{color:#E6F2EE;letter-spacing:.18em;text-transform:uppercase}
 .brand h1::after{background:var(--cyan,#5CFFB1);box-shadow:0 0 10px var(--cyan,#5CFFB1)}
 .toplinks button,.navlink{position:relative;border-radius:0;font:600 11px var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--mutedl,#9FB0B6)}
@@ -642,9 +634,6 @@ button.btn.danger,.btn.danger{border-color:#FF5A5A;color:#FF5A5A;background:rgba
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan,#5CFFB1);outline-offset:2px}
 @media(max-width:640px){.sec h3{font-size:10.5px;letter-spacing:.16em}.sec h3::before{height:19px}.card{padding:15px 15px}.pill,.tabbtn{font-size:10.5px;letter-spacing:.14em}.btnrow{gap:8px}}
 
-
-
-/* ===== KALLISTIKEY GRAPHITE / MINT REFERENCE FINISH ===== */
 :root{
   color-scheme:dark;
   --bg0:#07090A;
@@ -738,25 +727,23 @@ button.btn.primary,.btn.primary{background:linear-gradient(180deg,#5CFFB1,#2FBF8
   .card{padding:15px}
 }
 
-
-/* ===== Reference screenshot refinements ===== */
 :root{--amber:#E7A326;--amber-glow:rgba(231,163,38,.48)}
-/* Small mint status square beside the KALLISTIKEY wordmark. */
+
 .brand-title::after{
   content:"";display:inline-block;width:7px;height:7px;margin-left:10px;
   vertical-align:middle;transform:translateY(-2px);
   background:#5CFFB1;box-shadow:0 0 5px #5CFFB1,0 0 12px rgba(92,255,177,.75);
 }
-/* Match the right-hand reference gauge: warm amber/orange, while the left stays mint. */
+
 .gauge.go span{
   background:repeating-linear-gradient(0deg,var(--amber) 0 2px,transparent 2px 6px);
   filter:drop-shadow(0 0 4px var(--amber-glow));
 }
-/* The model itself and its camera controls are unchanged. Keep its original stage height. */
+
 .hero{height:680px}
-/* The screen-space pad was fixed to the viewport; keep only the 3D in-scene base effect. */
+
 .pad,.pad.b{display:none!important}
-/* Reference-sized, content-width controls aligned to the same right edge. */
+
 .vp-tools{align-items:flex-end;gap:6px;right:26px;top:40px}
 .vp-btn{
   width:auto;min-width:0;height:35px;padding:0 13px;font-size:10px;line-height:1.5;
@@ -767,12 +754,10 @@ button.btn.primary,.btn.primary{background:linear-gradient(180deg,#5CFFB1,#2FBF8
 .vp-btn[data-vp="reset"]{min-width:69px}
 @media(max-width:700px){.vp-tools{right:12px;top:40px;align-items:flex-end}.vp-btn{height:32px;padding:0 11px;font-size:9px;line-height:1.4}.vp-btn[data-vp="front"]{min-width:84px}.vp-btn[data-vp="spin"]{min-width:56px}.vp-btn[data-vp="reset"]{min-width:62px}}
 
-/* ===== Functional settings + file workflow refinements ===== */
 .footer{justify-content:flex-end;text-align:right;width:100%;}
 .brand-title{display:inline-block;text-shadow:0 0 18px rgba(92,255,177,.32)}
 .brand-title::after{background:#5CFFB1;box-shadow:0 0 5px #5CFFB1,0 0 12px rgba(92,255,177,.75)}
 
-/* Reference-style settings panels */
 .settings-card .stack{gap:14px}
 .settings-card .field{display:block;max-width:300px}
 .settings-card .field .label{display:block;margin:0 0 7px;color:#77858A;font:600 10px var(--mono);letter-spacing:.17em;text-transform:uppercase}
@@ -797,13 +782,10 @@ button.btn.factory-reset:hover,button.btn.danger:hover{background:rgba(255,90,90
 .interface-btn{min-width:75px;min-height:30px}
 button.btn.factory-reset{min-width:145px;min-height:43px;padding:9px 16px}
 
-/* File picker, upload feedback and editor controls */
 #uploadForm input[type=file]{width:100%;max-width:330px;min-height:43px}
 #uploadForm input[type=file]::file-selector-button{background:rgba(92,255,177,.10);border:1px solid rgba(92,255,177,.48);color:#5CFFB1}
-#uploadStorage{width:108px;max-width:108px}
 #uploadForm .btn{width:100%;min-height:42px}
 #editorName{width:100%;max-width:220px}
-#editorStorage{width:100%;max-width:205px}
 #editorBody{min-height:160px;height:160px;max-height:280px}
 .scripts-head{display:block;width:100%}.scripts-head .row{display:flex;flex-wrap:nowrap;width:100%;gap:10px}.scripts-head #filter{flex:1 1 0;width:auto;max-width:none;min-width:0}.editor-actions{display:block;width:100%}.editor-actions .row{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;width:100%}
 .btn.small{padding:7px 11px;font-size:10px;letter-spacing:.11em}
@@ -824,8 +806,6 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
   .interface-btn{flex:1 1 auto}
 }
 
-/* ===== Reference-matched Logs and Terminal pages ===== */
-/* Match the compact two-row header used in the supplied reference screenshots. */
 .topbar>.nav{flex-wrap:nowrap;white-space:nowrap;flex:0 0 auto}
 .topbar .navlink, .topbar button.navlink{flex:0 0 auto;width:auto;min-width:0}
 .logs-view .tabshell{width:100%;max-width:none;margin:0}
@@ -839,7 +819,7 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
 .tabbar>.tabbtn:nth-child(2){width:112px}
 .tabbar>.tabbtn:nth-child(3){width:120px}
 .tabbar>.tabbtn:nth-child(4){width:88px}
-/* Keep the footer on the same right edge as the full-width content panels. */
+
 .footer{
   box-sizing:border-box;
   width:100%;max-width:none;margin:0;
@@ -851,7 +831,6 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
   letter-spacing:.35em;
 }
 
-/* Logs: heading labels sit above the panels, with actions on the same rule. */
 .grid.full{
   box-sizing:border-box;width:100%;max-width:none;margin:0;
   padding:28px 54px 28px; padding-left:58px;
@@ -869,10 +848,9 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
   white-space:pre-wrap;overflow:auto;
 }
 .runlog-panel{height:140px}
-.activity-panel{height:325px}
-.log-section .section-action .btn{box-sizing:border-box;width:82px;max-width:82px;min-width:82px;flex:0 0 82px;min-height:35px;padding:7px 12px;background:linear-gradient(180deg,#2a201e,#161110);border-color:rgba(160,111,86,.65);color:#E6F2EE}
+.activity-panel{height:140px}
+.log-section .section-action .btn{box-sizing:border-box;width:82px;max-width:82px;min-width:82px;flex:0 0 82px;min-height:35px;padding:7px 12px;background:linear-gradient(180deg,rgba(92,255,177,.12),rgba(92,255,177,.025));border-color:rgba(92,255,177,.62);color:#E6F2EE;box-shadow:inset 0 0 10px rgba(92,255,177,.035)}
 
-/* Terminal: one wide console panel, with the prompt directly underneath output. */
 .terminal-page .tabshell.terminal-tabshell{width:100%;max-width:none;margin:0;height:79px}
 .terminal-page .terminal-tabshell .tabbar{
   height:79px;padding:23px 54px 0 58px;
@@ -928,14 +906,22 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
   .footer{padding:4px 14px 18px}
 }
 
+.tabshell.terminal-inline{height:auto;max-width:1760px}
+.tabshell.terminal-inline .tabbar{padding:16px clamp(18px,2.75vw,48px) 0}
+#terminalPane.terminal-content{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:29px clamp(18px,2.75vw,48px) 21px}
+#terminalPane .terminal-section{width:100%;margin:0}
+#terminalPane .terminal-section h3{margin-bottom:8px}
+#terminalPane .terminal-card{width:100%;height:515px;min-height:420px;padding:20px 25px 23px;display:flex;flex-direction:column;gap:16px}
+#terminalPane .terminal-screen{flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#100908}
+#terminalPane pre.term{width:100%;height:100%;min-height:0;max-height:none;margin:0!important;padding:4px 0 0!important;border:0;border-radius:0;background:transparent;color:#E6F2EE;font:500 14px/1.55 var(--mono,ui-monospace,monospace);white-space:pre-wrap;overflow:auto}
+#terminalPane .terminal-command{flex:0 0 auto;display:block;margin:0}
+#terminalPane .terminal-command input{display:block;width:220px;max-width:100%;height:45px;min-height:45px}
+#terminalPane .terminal-hint{flex:0 0 auto;margin:0;line-height:16px;font-size:12px;letter-spacing:.04em}
 
-/* ===== Phone UI refinement: left-aligned primary navigation ===== */
 @media(max-width:700px){
   html,body{width:100%;max-width:100%;overflow-x:hidden}
   body{font-size:14px;line-height:1.48}
 
-  /* Brand stays on its own compact row; Home / Settings / Terminal sit below it,
-     anchored to the left edge instead of being pushed to the right. */
   .topbar{
     display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
     gap:9px;width:100%;height:auto;min-height:0;flex-wrap:nowrap;
@@ -967,7 +953,6 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
     box-shadow:inset 0 -2px 0 #5CFFB1,0 0 12px rgba(92,255,177,.08);
   }
 
-  /* Secondary Home sections remain a compact, left-starting horizontal strip. */
   .tabshell{width:100%;max-width:none;height:auto;margin:0}
   .tabbar,.terminal-page .terminal-tabshell .tabbar{
     display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;
@@ -984,12 +969,10 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
     white-space:nowrap;touch-action:manipulation;
   }
 
-  /* Make the main dashboard comfortable to use on narrow screens. */
   .stage{grid-template-columns:minmax(0,1fr);width:100%;padding:12px 12px 20px;gap:12px;margin-top:0}
   .stage>.gl{display:none}
   .col{width:100%;min-width:0;gap:12px}
-  /* Keep the phone model viewport at the original v4 size; the smaller v5
-     clamp reduced the rendered PCB too much on common phone widths. */
+
   .hero{height:500px;min-height:500px;max-height:none;order:-1;grid-column:auto;width:100%;margin:0}
   .viewport{inset:0}
   .tag{top:10px;font-size:8px;letter-spacing:.1em}
@@ -1016,10 +999,12 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
   .settings-card input[type=number]{max-width:84px}
   .interface-toggles{display:flex;flex-wrap:wrap;gap:6px}
   .interface-btn{min-height:34px;flex:0 0 auto;padding:7px 9px;font-size:9px}
-  .scripts-head .row,.editor-actions .row{flex-wrap:wrap}
-  .scripts-head #filter{flex:1 1 100%;width:100%}
+  .scripts-head .row{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;width:100%}
+  .scripts-head #filter{flex:1 1 0;width:auto;min-width:0;max-width:none}
+  .scripts-head .row > .btn{flex:0 0 auto;white-space:nowrap}
+  .editor-actions .row{flex-wrap:wrap}
   #uploadForm input[type=file]{max-width:100%;font-size:11px}
-  #editorName,#editorStorage,#uploadStorage{max-width:100%;width:100%}
+  #editorName{max-width:100%;width:100%}
   #editorBody{height:190px;min-height:150px}
   .footer{
     width:100%;max-width:none;margin:0;transform:none!important;
@@ -1028,17 +1013,25 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
     font-size:9px;
   }
 
-  /* Logs page: preserve its two-panel hierarchy without desktop-sized whitespace. */
-  .grid.full{display:flex;width:100%;max-width:none;padding:14px 12px 18px;gap:14px}
+  .grid.full{display:flex;width:100%;max-width:none;padding:16px 18px 18px;gap:17px}
   .log-section{width:100%;min-width:0}
-  .log-panel{padding:12px;min-width:0}
-  .runlog-panel{height:108px}
-  .activity-panel{height:230px}
-  .log-panel pre.log{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+  .log-panel{padding:15px 17px;min-width:0}
+  .runlog-panel{height:130px}
+  .activity-panel{height:130px}
+  .log-panel pre.log{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
   .log-section .section-action{margin-right:0}
-  .log-section .section-action .btn{width:72px;max-width:72px;min-width:72px;flex-basis:72px;min-height:32px;padding:6px 8px;font-size:8px}
+  .log-section .section-action .btn{min-height:35px;padding:6px 9px;font-size:9px}
+  .log-section .section-action .btn.refresh-action{width:90px;max-width:90px;min-width:90px;flex-basis:90px}
+  .log-section .section-action .btn.clear-action{width:74px;max-width:74px;min-width:74px;flex-basis:74px}
 
-  /* Terminal page: large, scrollable console with a full-width touch-friendly prompt. */
+  #terminalPane.terminal-content{width:100%;max-width:none;padding:14px 12px 18px}
+  #terminalPane .terminal-section{width:100%;min-width:0}
+  #terminalPane .terminal-card{width:100%;height:clamp(420px,62svh,560px);min-height:420px;padding:13px;gap:10px}
+  #terminalPane .terminal-screen{min-height:0;overflow:hidden}
+  #terminalPane pre.term{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+  #terminalPane .terminal-command{width:100%}
+  #terminalPane .terminal-command input{width:100%;max-width:none;height:42px;min-height:42px;font-size:12px}
+  #terminalPane .terminal-hint{font-size:10px;line-height:1.45}
   .terminal-page .terminal-tabshell{width:100%;height:auto}
   .terminal-content{width:100%;max-width:none;padding:14px 12px 18px}
   .terminal-section{width:100%;min-width:0}
@@ -1065,13 +1058,10 @@ button.btn.primary:hover,.btn.primary:hover{background:linear-gradient(180deg,#7
   .footer,.terminal-page .footer{padding-left:12px;padding-right:12px}
 }
 
-/* ===== Requested interaction and layout fixes ===== */
-/* Keep the same content width when a tab happens to remove the page scrollbar. */
 html{overflow-y:scroll;scrollbar-gutter:stable}
 .tabshell,.logs-view .tabshell{width:100%;max-width:1760px;margin:0 auto}
 .tabbar,.logs-view .tabbar{padding-left:clamp(18px,2.75vw,48px);padding-right:clamp(18px,2.75vw,48px)}
 
-/* Primary navigation has no permanent box. The mint edge is the selected state. */
 .topbar>.nav .navlink,
 .topbar>.nav button.navlink{
   border:1px solid transparent!important;
@@ -1092,7 +1082,6 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   box-shadow:inset 0 -2px 0 rgba(92,255,177,.72),0 0 12px rgba(92,255,177,.08);
 }
 
-/* The explanation below Bundled examples gets its own breathing room. */
 .library-note{
   display:block;box-sizing:border-box;width:100%;margin:12px 0 18px;padding:13px 15px 14px;
   border-left:2px solid rgba(92,255,177,.42);
@@ -1103,94 +1092,189 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   box-shadow:0 0 12px rgba(255,90,90,.15);
 }
 .btn.small.danger{min-width:54px;text-align:center}
-
 )rawliteral";
 
-static const char INDEX_JS[] PROGMEM = R"rawliteral(
-const SCRIPT_PANEL_ORDER=[
-  'rickroll.txt',
-  'payload.txt',
-  'disable_windows_defender.txt',
-  'enable_windows_defender.txt',
-  'attackmode.txt'
+static const char INDEX_JS[] PROGMEM = R"rawliteral(const SCRIPT_PANEL_ORDER = [
+    'payload.txt',
+    'disable_windows_defender.txt',
+    'enable_windows_defender.txt',
+    'attackmode.txt'
 ];
-const SCRIPT_PANEL_ALLOWLIST=new Set(SCRIPT_PANEL_ORDER.map(name=>name.toLowerCase()));
-const ACTIVITY_STORAGE_KEY='kallistikey.activity.v1';
-function restoreActivityMessages(){
-  try{
-    const raw=localStorage.getItem(ACTIVITY_STORAGE_KEY);
-    const parsed=raw?JSON.parse(raw):[];
-    return Array.isArray(parsed)?parsed.filter(v=>typeof v==='string').slice(-250):[];
-  }catch(_){return [];}
+const SCRIPT_PANEL_ALLOWLIST = new Set(SCRIPT_PANEL_ORDER.map(name => name.toLowerCase()));
+const ACTIVITY_STORAGE_KEY = 'kallistikey.activity.session.v2';
+const LEGACY_ACTIVITY_STORAGE_KEY = 'kallistikey.activity.v1';
+let activitySessionId = '';
+let scriptsCache = [];
+let libraryCache = [];
+let activeTab = 'dashboard';
+let activityMessages = [];
+let autorunDirty = false;
+const deleteButtonTimers = new WeakMap();
+let inlineTerminalSocket = null;
+let activitySessionCheckBusy = false;
+function renderActivityLog() {
+    const el = document.getElementById('log');
+    if (!el)
+        return;
+    el.textContent = activityMessages.length ? activityMessages.join('\n') + '\n' : 'No activity yet.';
+    el.scrollTop = el.scrollHeight;
 }
-function persistActivityMessages(){
-  try{localStorage.setItem(ACTIVITY_STORAGE_KEY,JSON.stringify(activityMessages));}catch(_){/* Keep the in-memory log if storage is unavailable. */}
+function persistActivityMessages() {
+    if (!activitySessionId)
+        return;
+    try {
+        localStorage.setItem(ACTIVITY_STORAGE_KEY, JSON.stringify({
+            bootSession: activitySessionId,
+            messages: activityMessages.slice(-250)
+        }));
+    }
+    catch (_) { }
 }
-let scriptsCache=[];
-let libraryCache=[];
-let activeTab='dashboard';
-let activityMessages=restoreActivityMessages();
-let autorunDirty=false;
-const deleteButtonTimers=new WeakMap();
-
-function log(message){
-  const now=new Date();
-  const stamp=[now.getHours(),now.getMinutes(),now.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
-  const text=`[${stamp}] ${String(message??'')}`;
-  activityMessages.push(text);
-  if(activityMessages.length>250) activityMessages=activityMessages.slice(-250);
-  persistActivityMessages();
-  const el=document.getElementById('log');
-  if(el){el.textContent=activityMessages.join('\n')+'\n';el.scrollTop=el.scrollHeight;}
+async function initialiseActivitySession() {
+    const pendingMessages = activityMessages.slice();
+    try {
+        const response = await fetch('/session', { cache: 'no-store' });
+        if (!response.ok)
+            throw new Error('Session endpoint unavailable');
+        const session = await response.json();
+        const bootSession = String(session.bootSession || '');
+        if (!bootSession)
+            throw new Error('Missing device session token');
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem(ACTIVITY_STORAGE_KEY) || 'null');
+        }
+        catch (_) { }
+        const previous = (saved && saved.bootSession === bootSession && Array.isArray(saved.messages))
+            ? saved.messages.filter(v => typeof v === 'string').slice(-250) : [];
+        activitySessionId = bootSession;
+        activityMessages = [...previous, ...pendingMessages].slice(-250);
+        try {
+            localStorage.removeItem(LEGACY_ACTIVITY_STORAGE_KEY);
+        }
+        catch (_) { }
+        persistActivityMessages();
+    }
+    catch (_) {
+        activitySessionId = '';
+        activityMessages = pendingMessages.slice(-250);
+        try {
+            localStorage.removeItem(ACTIVITY_STORAGE_KEY);
+            localStorage.removeItem(LEGACY_ACTIVITY_STORAGE_KEY);
+        }
+        catch (__) { }
+    }
+    renderActivityLog();
 }
-function clearLog(){
-  activityMessages=[];
-  try{localStorage.removeItem(ACTIVITY_STORAGE_KEY);}catch(_){/* Ignore unavailable storage. */}
-  const el=document.getElementById('log');if(el)el.textContent='';
+async function checkActivitySession() {
+    if (activitySessionCheckBusy)
+        return;
+    activitySessionCheckBusy = true;
+    try {
+        const response = await fetch('/session', { cache: 'no-store' });
+        if (!response.ok)
+            return;
+        const session = await response.json();
+        const bootSession = String(session.bootSession || '');
+        if (!bootSession)
+            return;
+        if (!activitySessionId) {
+            activitySessionId = bootSession;
+            activityMessages = [];
+            persistActivityMessages();
+            renderActivityLog();
+            return;
+        }
+        if (bootSession !== activitySessionId) {
+            activitySessionId = bootSession;
+            activityMessages = [];
+            try {
+                localStorage.removeItem(LEGACY_ACTIVITY_STORAGE_KEY);
+            }
+            catch (_) { }
+            persistActivityMessages();
+            renderActivityLog();
+            if (activeTab === 'logs')
+                refreshExecLog();
+        }
+    }
+    catch (_) {
+    }
+    finally {
+        activitySessionCheckBusy = false;
+    }
 }
-function esc(s){return String(s??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
-function scriptShortName(name){return String(name??'').replace(/^sd:/i,'').split('/').pop();}
-function isRootScriptEntry(value){
-  let name=String(value??'').trim();
-  if(!name)return false;
-  if(/^sd:/i.test(name))name=name.slice(3);
-  name=name.replace(/^\/+/, '');
-  return !/[\\/]/.test(name)&&SCRIPT_PANEL_ALLOWLIST.has(name.toLowerCase());
+function log(message) {
+    const now = new Date();
+    const stamp = [now.getHours(), now.getMinutes(), now.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
+    const text = `[${stamp}] ${String(message ?? '')}`;
+    activityMessages.push(text);
+    if (activityMessages.length > 250)
+        activityMessages = activityMessages.slice(-250);
+    persistActivityMessages();
+    renderActivityLog();
 }
-function markAutorunDirty(){autorunDirty=true;}
-
-const panels={
-  dashboard:{left:()=>`
+function clearLog() {
+    activityMessages = [];
+    try {
+        localStorage.removeItem(ACTIVITY_STORAGE_KEY);
+    }
+    catch (_) { }
+    renderActivityLog();
+}
+function esc(s) { return String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c])); }
+function scriptShortName(name) { return String(name ?? '').split('/').pop(); }
+function libraryDisplayName(path) { return scriptShortName(path).replace(/^\d+_/, ''); }
+function libraryRelativePath(path) { return scriptReferencePath(path); }
+function libraryFolderName(path) { return libraryRelativePath(path).split('/')[0] || 'Root scripts'; }
+function isLibraryEntry(path) {
+    const rel = libraryRelativePath(path), parts = rel.split('/');
+    return parts.length === 2 && ['examples', 'advanced', 'demos', 'windows'].includes(parts[0].toLowerCase()) && /\.(txt|duck)$/i.test(parts[1]);
+}
+function scriptReferencePath(value) {
+    return String(value ?? '').trim().replace(/^\/+/, '').replace(/\\/g, '/');
+}
+function isScriptsTabEntry(value) {
+    const name = scriptReferencePath(value);
+    if (!name || name.includes('..') || !/\.(txt|duck)$/i.test(name))
+        return false;
+    if (name.startsWith('examples/')) {
+        const child = name.slice('examples/'.length);
+        return !!child && !/[\\/]/.test(child);
+    }
+    return !/[\\/]/.test(name) && SCRIPT_PANEL_ALLOWLIST.has(name.toLowerCase());
+}
+function markAutorunDirty() { autorunDirty = true; }
+const panels = {
+    dashboard: { left: () => `
     <section class="sec"><h3>Status</h3><div class="card">
       <div class="chips"><span id="chipRunning" class="chip idle">Checking…</span><span id="chipHID" class="chip off">HID</span><span id="chipSD" class="chip off">SD</span><span id="chipStorage" class="chip off">MSC</span><span id="chipAP" class="chip idle">AP</span></div>
       <dl class="kv"><dt>SSID</dt><dd class="mono" id="ssidVal">—</dd><dt>Channel</dt><dd class="mono" id="chVal">—</dd><dt>Autorun</dt><dd class="mono" id="autorunVal">—</dd><dt>Running</dt><dd class="mono" id="runLineVal">—</dd><dt>Web UI password</dt><dd><input class="input mono" id="duckPw" type="password" placeholder="(if set in Settings)" onchange="saveDuckPw()" /></dd></dl>
       <div class="btnrow"><button class="btn" onclick="refreshStatus()">Refresh</button><button class="btn" onclick="loadList()">Refresh scripts</button></div>
     </div></section>
-    <section class="sec"><h3>Quick command</h3><div class="card"><label class="l" for="line">Send one line</label><input class="input mono" id="line" placeholder="e.g. GUI r" autocomplete="off" /><button class="btn primary full-btn" onclick="sendLine()">Send</button><p class="hint">For interactive CLI, use the <a href="/terminal.html">Terminal</a>.</p></div></section>`,
-    right:()=>`<section class="sec"><h3>Autorun</h3><div class="card"><label class="l" for="autorun">Script name</label><input class="input mono" id="autorun" placeholder="payload.txt (or empty to disable)" autocomplete="off" oninput="markAutorunDirty()" /><button class="btn primary full-btn" onclick="saveAutorun()">Save</button><p class="hint">Leave blank to disable autorun.</p></div></section>`},
-  scripts:{left:()=>`
+    <section class="sec"><h3>Quick command</h3><div class="card"><label class="l" for="line">Send one line</label><input class="input mono" id="line" placeholder="e.g. GUI r" autocomplete="off" /><button class="btn primary full-btn" onclick="sendLine()">Send</button><p class="hint">For interactive CLI, use the <a href="#terminal" data-tab="terminal">Terminal</a>.</p></div></section>`,
+        right: () => `<section class="sec"><h3>Autorun</h3><div class="card"><label class="l" for="autorun">Script name</label><input class="input mono" id="autorun" placeholder="payload.txt (or empty to disable)" autocomplete="off" oninput="markAutorunDirty()" /><button class="btn primary full-btn" onclick="saveAutorun()">Save</button><p class="hint">Use the Library name shown (the leading number may be omitted), or enter the full path such as advanced/01_variables.txt. Leave blank to disable autorun.</p></div></section>` },
+    scripts: { left: () => `
     <section class="sec"><h3>Upload payload</h3><div class="card"><form id="uploadForm" class="stack">
       <label class="field"><span class="label">Script file</span><input class="input" type="file" id="file" name="file" accept=".txt,.duck" required /></label>
-      <label class="field"><span class="label">Destination</span><select class="input" id="uploadStorage" name="storage"><option value="spiffs">SPIFFS</option><option value="sd">SD card</option></select></label>
-      <button class="btn primary" type="submit">Upload</button><div class="hint" id="uploadMessage" aria-live="polite">Use .txt or .duck.</div>
+      <button class="btn primary" type="submit">Upload</button><div class="hint" id="uploadMessage" aria-live="polite">Uploads are saved to internal SPIFFS /examples/. Use .txt or .duck.</div>
     </form></div></section>
     <section class="sec"><h3>Scripts</h3><div class="card"><div class="cardhead scripts-head"><div class="row gap"><input class="input" id="filter" placeholder="Filter scripts…" oninput="renderList()" /><button class="btn" onclick="loadList()">Reload</button></div></div><ul id="scripts" class="list"></ul></div></section>`,
-    right:()=>`<section class="sec"><h3>Script editor</h3><div class="card"><div class="cardhead editor-actions"><div class="row gap"><button class="btn ghost" onclick="newScript()">New</button><button class="btn" onclick="loadScript()">Load</button><button class="btn primary" onclick="saveScript()">Save</button><button class="btn" onclick="runEditorScript()">Run</button></div></div><div class="stack">
+        right: () => `<section class="sec"><h3>Script editor</h3><div class="card"><div class="cardhead editor-actions"><div class="row gap"><button class="btn ghost" onclick="newScript()">New</button><button class="btn" onclick="loadScript()">Load</button><button class="btn primary" onclick="saveScript()">Save</button><button class="btn" onclick="runEditorScript()">Run</button></div></div><div class="stack">
       <label class="field"><span class="label">Filename</span><input class="input mono" id="editorName" placeholder="demos/01_hello_windows.txt" autocomplete="off" /><span class="hint">Click a script in the list to load it into the editor.</span></label>
-      <label class="field"><span class="label">Save to</span><select class="input" id="editorStorage"><option value="spiffs">SPIFFS (internal)</option><option value="sd">SD card</option></select></label>
       <textarea class="editor mono" id="editorBody" rows="9" placeholder="Select a script from the list to edit it here."></textarea>
       <p class="hint" id="editorMessage" aria-live="polite">Choose a payload, edit it, then save or run it.</p>
-    </div></div></section>`},
-  library:{left:()=>`<section class="sec"><h3>Script library</h3><div class="card"><div class="cardhead"><h2>Bundled examples</h2><button class="btn" onclick="loadLibraryList()">Refresh</button></div><p class="hint muted library-note">Bundled scripts installed to internal SPIFFS. Expand a folder to browse.</p><ul id="libraryLeft" class="list"></ul></div></section>`,
-    right:()=>`<section class="sec"><h3>Library folders</h3><div class="card"><div class="cardhead"><h2>More examples</h2></div><ul id="libraryRight" class="list"></ul></div></section>`},
-  settings:{left:()=>`<section class="sec"><h3>Network</h3><div class="card settings-card"><div class="stack">
+    </div></div></section>` },
+    library: { left: () => `<section class="sec"><h3>Script library</h3><div class="card"><div class="cardhead"><h2>Bundled examples</h2><button class="btn" onclick="loadLibraryList()">Refresh</button></div><p class="hint muted library-note">Bundled and uploaded scripts in examples/, advanced/, demos/, and windows/. Expand a folder to browse.</p><ul id="libraryLeft" class="list"></ul></div></section>`,
+        right: () => `<section class="sec"><h3>Library folders</h3><div class="card"><div class="cardhead"><h2>More examples</h2></div><ul id="libraryRight" class="list"></ul></div></section>` },
+    settings: { left: () => `<section class="sec"><h3>Network</h3><div class="card settings-card"><div class="stack">
       <label class="field"><span class="label">AP SSID</span><input class="input" id="ssid" maxlength="32" autocomplete="off" /></label>
       <label class="field"><span class="label">AP Channel</span><input class="input mono" id="channel" type="number" min="1" max="13" /></label>
       <label class="field"><span class="label">Web UI Password</span><input class="input" id="web_password" type="password" autocomplete="new-password" placeholder="leave blank for none" /></label>
       <div class="actions"><button class="btn primary" onclick="saveSettings()">Save settings</button></div>
       <p class="hint" id="settingsMessage" aria-live="polite">Loading device settings…</p>
     </div></div></section>`,
-    right:()=>`<section class="sec"><h3>Device</h3><div class="card settings-card">
+        right: () => `<section class="sec"><h3>Device</h3><div class="card settings-card">
       <p class="device-intro">Toggle exposed interfaces.</p>
       <div class="interface-toggles" aria-label="Exposed device interfaces">
         <button type="button" id="toggleHid" class="interface-btn" onclick="toggleInterface('hid')">HID …</button>
@@ -1201,401 +1285,805 @@ const panels={
       <div class="reset-divider"></div>
       <button type="button" class="btn danger factory-reset" id="factoryResetButton" onclick="factoryReset()">Factory Reset</button>
       <p class="hint" id="deviceMessage" aria-live="polite">Erases internal SPIFFS and NVS only; firmware and SD card are retained. Bundled assets are restored on reboot.</p>
-    </div></section>`}
+    </div></section>` }
 };
-
-function activateTab(name){
-  if(!['dashboard','scripts','library','settings','logs'].includes(name))name='dashboard';
-  if(activeTab==='settings'&&name!=='settings')settingsLoadToken++;
-  activeTab=name;
-  document.querySelectorAll('[data-tab]').forEach(el=>{
-    const isHomeNav=el.classList.contains('navlink')&&el.dataset.tab==='dashboard'&&['dashboard','scripts','library','logs'].includes(name);
-    const active=el.dataset.tab===name||isHomeNav;
-    el.classList.toggle('active',active);
-    if(el.matches('[role="tab"]'))el.setAttribute('aria-selected',el.dataset.tab===name?'true':'false');
-  });
-  const stage=document.getElementById('stage'),full=document.getElementById('full');
-  const isLogs=name==='logs';document.body.classList.toggle('logs-view',isLogs);stage.hidden=isLogs;full.hidden=!isLogs;
-  if(isLogs){
-    full.innerHTML=`<section class="sec log-section"><h3>Run log <span class="section-action"><button class="btn" onclick="refreshExecLog()">Refresh</button></span></h3><div class="card log-panel runlog-panel"><pre id="execLog" class="log mono"></pre></div></section><section class="sec log-section"><h3>Activity <span class="section-action"><button class="btn" onclick="clearLog()">Clear</button></span></h3><div class="card log-panel activity-panel"><pre id="log" class="log" aria-live="polite"></pre></div></section>`;
-    const el=document.getElementById('log');el.textContent=activityMessages.join('\n')+(activityMessages.length?'\n':'');el.scrollTop=el.scrollHeight;refreshExecLog();
-  }else{
-    document.getElementById('colLeft').innerHTML=panels[name].left();
-    document.getElementById('colRight').innerHTML=panels[name].right();
-    if(name==='dashboard'){
-      const p=document.getElementById('duckPw');if(p)p.value=sessionStorage.getItem('duckPw')||'';
-      refreshStatus();
+function activateTab(name) {
+    if (!['dashboard', 'scripts', 'library', 'settings', 'logs', 'terminal'].includes(name))
+        name = 'dashboard';
+    if (activeTab === 'settings' && name !== 'settings')
+        settingsLoadToken++;
+    activeTab = name;
+    document.querySelectorAll('[data-tab]').forEach(el => {
+        const isHomeNav = el.classList.contains('navlink') && el.dataset.tab === 'dashboard' && ['dashboard', 'scripts', 'library', 'logs'].includes(name);
+        const active = el.dataset.tab === name || isHomeNav;
+        el.classList.toggle('active', active);
+        if (el.matches('[role="tab"]'))
+            el.setAttribute('aria-selected', el.dataset.tab === name ? 'true' : 'false');
+    });
+    const stage = document.getElementById('stage'), full = document.getElementById('full');
+    const terminalPane = document.getElementById('terminalPane');
+    const isLogs = name === 'logs', isTerminal = name === 'terminal';
+    document.body.classList.toggle('logs-view', isLogs);
+    document.body.classList.toggle('terminal-view', isTerminal);
+    document.querySelector('.tabshell')?.classList.toggle('terminal-inline', isTerminal);
+    stage.hidden = isLogs || isTerminal;
+    full.hidden = !isLogs;
+    if (terminalPane)
+        terminalPane.hidden = !isTerminal;
+    if (isLogs) {
+        full.innerHTML = `<section class="sec log-section"><h3>Run log <span class="section-action"><button class="btn refresh-action" onclick="refreshExecLog()">Refresh</button></span></h3><div class="card log-panel runlog-panel"><pre id="execLog" class="log mono"></pre></div></section><section class="sec log-section"><h3>Activity <span class="section-action"><button class="btn clear-action" onclick="clearLog()">Clear</button></span></h3><div class="card log-panel activity-panel"><pre id="log" class="log" aria-live="polite"></pre></div></section>`;
+        renderActivityLog();
+        refreshExecLog();
     }
-    if(name==='scripts'){
-      renderList();
-      const en=document.getElementById('editorName');if(en)en.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadScript();}});
-      loadList();
+    else if (isTerminal) {
+        initialiseInlineTerminal();
     }
-    if(name==='library')loadLibraryList();
-    if(name==='settings')loadSettings();
-    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
-  }
-  if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);
+    else {
+        document.getElementById('colLeft').innerHTML = panels[name].left();
+        document.getElementById('colRight').innerHTML = panels[name].right();
+        if (name === 'dashboard') {
+            const p = document.getElementById('duckPw');
+            if (p)
+                p.value = sessionStorage.getItem('duckPw') || '';
+            refreshStatus();
+        }
+        if (name === 'scripts') {
+            renderList();
+            const en = document.getElementById('editorName');
+            if (en)
+                en.addEventListener('keydown', e => { if (e.key === 'Enter') {
+                    e.preventDefault();
+                    loadScript();
+                } });
+            loadList();
+        }
+        if (name === 'library')
+            loadLibraryList();
+        if (name === 'settings')
+            loadSettings();
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
+    if (location.hash !== '#' + name)
+        history.replaceState(null, '', '#' + name);
 }
-
-function appendScriptRow(ul,name,{showRun=true,showDelete=true}={}){
-  const li=document.createElement('li');li.className='li';
-  const code=document.createElement('code');code.className='mono li-name';code.title=name;code.textContent=scriptShortName(name);code.onclick=()=>openEditor(name);
-  const right=document.createElement('div');right.className='right';
-  const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';edit.onclick=()=>openEditor(name);right.appendChild(edit);
-  if(showRun){const run=document.createElement('button');run.className='btn small primary';run.textContent='Run';run.onclick=()=>runScript(name);right.appendChild(run);}
-  if(showDelete){const del=document.createElement('button');del.className='btn small danger';del.textContent='Del';del.setAttribute('aria-label','Delete '+name);del.onclick=()=>delScript(name,del);right.appendChild(del);}
-  li.append(code,right);ul.appendChild(li);
+function appendInlineTerminalOutput(text) {
+    const out = document.getElementById('inlineTerminalOut');
+    if (!out)
+        return;
+    out.textContent += String(text ?? '') + '\n';
+    out.scrollTop = out.scrollHeight;
 }
-function renderList(){
-  const ul=document.getElementById('scripts');if(!ul)return;
-  const q=(document.getElementById('filter')?.value||'').trim().toLowerCase();ul.innerHTML='';
-  const preferred=SCRIPT_PANEL_ORDER;
-  const list=scriptsCache.filter(isRootScriptEntry).filter(s=>!q||scriptShortName(s).toLowerCase().includes(q)).sort((a,b)=>{
-    const ai=preferred.indexOf(scriptShortName(a)),bi=preferred.indexOf(scriptShortName(b));
-    const ap=ai<0?999:ai,bp=bi<0?999:bi;
-    return ap-bp || a.localeCompare(b);
-  });
-  if(!list.length){const empty=document.createElement('li');empty.className='muted';empty.textContent=q?'No matches.':'No scripts found. Upload a .txt or .duck payload to get started.';ul.appendChild(empty);return;}
-  list.forEach(s=>appendScriptRow(ul,s));
+function initialiseInlineTerminal() {
+    const input = document.getElementById('inlineTerminalCmd');
+    if (input && !input.dataset.bound) {
+        input.dataset.bound = '1';
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                sendInlineTerminalCommand();
+            }
+        });
+    }
+    if (inlineTerminalSocket && (inlineTerminalSocket.readyState === WebSocket.OPEN || inlineTerminalSocket.readyState === WebSocket.CONNECTING))
+        return;
+    const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+    const socket = new WebSocket(`${protocol}://${location.host}/ws`);
+    inlineTerminalSocket = socket;
+    socket.onmessage = event => appendInlineTerminalOutput(event.data);
+    socket.onopen = () => appendInlineTerminalOutput('[terminal] Connected.');
+    socket.onerror = () => appendInlineTerminalOutput('[terminal] Connection error.');
+    socket.onclose = () => { if (inlineTerminalSocket === socket)
+        inlineTerminalSocket = null; };
 }
-async function loadList(){
-  try{
-    const r=await fetch('/list?include_sd=1',{headers:duckHeaders(),cache:'no-store'});
-    const text=await r.text();
-    if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    const data=JSON.parse(text);scriptsCache=Array.isArray(data)?[...new Set(data)].filter(isRootScriptEntry):[];
-  }catch(e){log('Script list error: '+(e?.message||String(e)));scriptsCache=[];}
-  renderList();
+function sendInlineTerminalCommand() {
+    const input = document.getElementById('inlineTerminalCmd');
+    if (!input || !input.value.trim())
+        return;
+    if (!inlineTerminalSocket || inlineTerminalSocket.readyState !== WebSocket.OPEN) {
+        appendInlineTerminalOutput('[terminal] Connection is not ready yet.');
+        return;
+    }
+    inlineTerminalSocket.send(input.value);
+    input.value = '';
 }
-function newScript(){document.getElementById('editorName').value='payload.txt';document.getElementById('editorStorage').value='spiffs';document.getElementById('editorBody').value='REM New script\\nDEFAULTDELAY 50\\n';document.getElementById('editorBody').focus();}
-async function fetchScriptContent(name){
-  const fd=new FormData();fd.append('name',name);
-  const r=await fetch('/script/load',{method:'POST',body:fd,headers:duckHeaders()});
-  const text=await r.text();if(r.ok)return text;
-  throw new Error(text||('HTTP '+r.status));
+function appendScriptRow(ul, name, { showRun = true, showDelete = true, displayName = null } = {}) {
+    const li = document.createElement('li');
+    li.className = 'li';
+    const code = document.createElement('code');
+    code.className = 'mono li-name';
+    code.title = name;
+    code.textContent = displayName || scriptShortName(name);
+    code.onclick = () => openEditor(name);
+    const right = document.createElement('div');
+    right.className = 'right';
+    const edit = document.createElement('button');
+    edit.className = 'btn small';
+    edit.textContent = 'Edit';
+    edit.onclick = () => openEditor(name);
+    right.appendChild(edit);
+    if (showRun) {
+        const run = document.createElement('button');
+        run.className = 'btn small primary';
+        run.textContent = 'Run';
+        run.onclick = () => runScript(name);
+        right.appendChild(run);
+    }
+    if (showDelete) {
+        const del = document.createElement('button');
+        del.className = 'btn small danger';
+        del.textContent = 'Del';
+        del.setAttribute('aria-label', 'Delete ' + name);
+        del.onclick = () => delScript(name, del);
+        right.appendChild(del);
+    }
+    li.append(code, right);
+    ul.appendChild(li);
 }
-async function loadScript(forcedName){
-  const storage=document.getElementById('editorStorage')?.value||'spiffs';
-  const raw=(forcedName||document.getElementById('editorName').value).trim();
-  const name=scriptRefName(raw,storage),body=document.getElementById('editorBody');
-  if(!name){const m=document.getElementById('editorMessage');if(m)m.textContent='Enter a filename first.';log('Enter a filename');return false;}
-  const editorMessage=document.getElementById('editorMessage');if(editorMessage)editorMessage.textContent='Loading '+name+'…';
-  document.getElementById('editorName').value=name.startsWith('sd:')?name.substring(3):name;
-  if(name.startsWith('sd:'))document.getElementById('editorStorage').value='sd';
-  body.value='Loading…';
-  try{const text=await fetchScriptContent(name);body.value=text;if(editorMessage)editorMessage.textContent='Loaded '+name+'.';log('Loaded: '+name);return true;}
-  catch(e){body.value='';if(editorMessage)editorMessage.textContent='Load failed: '+e.message;log('Load failed: '+e.message);return false;}
+function renderList() {
+    const ul = document.getElementById('scripts');
+    if (!ul)
+        return;
+    const q = (document.getElementById('filter')?.value || '').trim().toLowerCase();
+    ul.innerHTML = '';
+    const preferred = SCRIPT_PANEL_ORDER;
+    const list = scriptsCache.filter(isScriptsTabEntry).filter(s => !q || scriptShortName(s).toLowerCase().includes(q)).sort((a, b) => {
+        const apath = scriptReferencePath(a), bpath = scriptReferencePath(b);
+        const ai = apath.includes('/') ? 999 : preferred.indexOf(apath), bi = bpath.includes('/') ? 999 : preferred.indexOf(bpath);
+        const ar = ai < 0 ? 998 : ai, br = bi < 0 ? 998 : bi;
+        return ar - br || apath.localeCompare(bpath);
+    });
+    if (!list.length) {
+        const empty = document.createElement('li');
+        empty.className = 'muted';
+        empty.textContent = q ? 'No matches.' : 'No scripts found. Upload a .txt or .duck payload to get started.';
+        ul.appendChild(empty);
+        return;
+    }
+    list.forEach(s => appendScriptRow(ul, s));
 }
-async function openEditor(name){
-  activateTab('scripts');
-  const isSd=name.startsWith('sd:')||name.startsWith('SD:');
-  const sel=document.getElementById('editorStorage');if(sel)sel.value=isSd?'sd':'spiffs';
-  const clean=isSd?name.substring(3):name;
-  await loadScript(isSd?'sd:'+clean:clean);
-  document.getElementById('editorBody')?.scrollIntoView({behavior:'smooth',block:'center'});
+async function loadList() {
+    try {
+        const r = await fetch('/list', { headers: duckHeaders(), cache: 'no-store' });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        const data = JSON.parse(text);
+        scriptsCache = Array.isArray(data) ? [...new Set(data)].filter(isScriptsTabEntry) : [];
+    }
+    catch (e) {
+        log('Script list error: ' + (e?.message || String(e)));
+        scriptsCache = [];
+    }
+    renderList();
 }
-function scriptRefName(raw,storage){let n=raw.trim();if(!n)return '';if(n.startsWith('sd:')||n.startsWith('SD:'))return 'sd:'+n.substring(3);if(storage==='sd')return 'sd:'+n;return n;}
-async function saveScript(){
-  const raw=document.getElementById('editorName').value.trim();
-  const storage=document.getElementById('editorStorage').value;
-  const name=scriptRefName(raw,storage),content=document.getElementById('editorBody').value;
-  if(!name){const m=document.getElementById('editorMessage');if(m)m.textContent='Enter a filename first.';log('Enter a filename');return false;}
-  const m=document.getElementById('editorMessage');if(m)m.textContent='Saving '+name+'…';
-  const fd=new FormData();fd.append('name',name);fd.append('content',content);fd.append('storage',storage);
-  try{
-    const r=await fetch('/script',{method:'POST',body:fd,headers:duckHeaders()});
-    const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    log(text);if(m)m.textContent='Saved '+name+'.';await loadList();return true;
-  }catch(e){if(m)m.textContent='Save failed: '+e.message;log('Save failed: '+e.message);return false;}
+function newScript() { document.getElementById('editorName').value = 'payload.txt'; document.getElementById('editorBody').value = 'REM New script\\nDEFAULTDELAY 50\\n'; document.getElementById('editorBody').focus(); }
+async function fetchScriptContent(name) {
+    const fd = new FormData();
+    fd.append('name', name);
+    const r = await fetch('/script/load', { method: 'POST', body: fd, headers: duckHeaders() });
+    const text = await r.text();
+    if (r.ok)
+        return text;
+    throw new Error(text || ('HTTP ' + r.status));
 }
-async function runEditorScript(){
-  const raw=document.getElementById('editorName').value.trim(),storage=document.getElementById('editorStorage').value;
-  const name=scriptRefName(raw,storage);if(!name){const m=document.getElementById('editorMessage');if(m)m.textContent='Enter a filename first.';log('Enter a filename');return;}
-  const m=document.getElementById('editorMessage');if(m)m.textContent='Saving before execution…';
-  if(await saveScript()){if(m)m.textContent='Saved. Starting '+name+'…';await runScript(name);}
+async function loadScript(forcedName) {
+    const raw = (forcedName || document.getElementById('editorName').value).trim();
+    const name = raw, body = document.getElementById('editorBody');
+    if (!name) {
+        const m = document.getElementById('editorMessage');
+        if (m)
+            m.textContent = 'Enter a filename first.';
+        log('Enter a filename');
+        return false;
+    }
+    const editorMessage = document.getElementById('editorMessage');
+    if (editorMessage)
+        editorMessage.textContent = 'Loading ' + name + '…';
+    document.getElementById('editorName').value = name;
+    body.value = 'Loading…';
+    try {
+        const text = await fetchScriptContent(name);
+        body.value = text;
+        if (editorMessage)
+            editorMessage.textContent = 'Loaded ' + name + '. Editor saves go to internal SPIFFS.';
+        log('Loaded: ' + name);
+        return true;
+    }
+    catch (e) {
+        body.value = '';
+        if (editorMessage)
+            editorMessage.textContent = 'Load failed: ' + e.message;
+        log('Load failed: ' + e.message);
+        return false;
+    }
 }
-
-function setChip(el,text,cls){if(!el)return;el.className='chip '+(cls||'');el.textContent=text;}
-function saveDuckPw(){sessionStorage.setItem('duckPw',document.getElementById('duckPw')?.value||'');}
-function duckHeaders(){const pw=sessionStorage.getItem('duckPw')||'';const h={};if(pw)h['X-Duck-Password']=pw;return h;}
-let latestDeviceStatus=null;
-async function fetchDeviceStatus(){
-  const r=await fetch('/status',{headers:duckHeaders(),cache:'no-store'});
-  const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-  return JSON.parse(text);
+async function openEditor(name) {
+    activateTab('scripts');
+    await loadScript(name);
+    document.getElementById('editorBody')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-function renderInterfaceButtons(s){
-  const config=[
-    ['toggleHid','HID',!!s.hid,false],
-    ['toggleSd','SD',!!s.sdEnabled,!s.sdPresent],
-    ['toggleMsc','MSC',!!s.storage,(!s.sdReady || s.mscAvailable===false)]
-  ];
-  config.forEach(([id,label,on,disabled])=>{
-    const el=document.getElementById(id);if(!el)return;
-    el.textContent=disabled?(label+(label==='MSC'?' N/A':' MISSING')):(label+' '+(on?'ON':'OFF'));
-    el.classList.toggle('on',on&&!disabled);el.classList.toggle('off',!on||disabled);
-    el.disabled=disabled;el.setAttribute('aria-pressed',String(on));
-  });
+async function saveScript() {
+    const raw = document.getElementById('editorName').value.trim();
+    const name = raw;
+    const content = document.getElementById('editorBody').value;
+    if (!name || /(^|\/)\.\.(\/|$)/.test(name)) {
+        const m = document.getElementById('editorMessage');
+        if (m)
+            m.textContent = 'Enter a valid SPIFFS filename first.';
+        log('Enter a valid SPIFFS filename');
+        return false;
+    }
+    const m = document.getElementById('editorMessage');
+    if (m)
+        m.textContent = 'Saving ' + name + ' to internal flash…';
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('content', content);
+    try {
+        const r = await fetch('/script', { method: 'POST', body: fd, headers: duckHeaders() });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        document.getElementById('editorName').value = name;
+        log(text);
+        if (m)
+            m.textContent = 'Saved to internal SPIFFS: ' + name + '.';
+        await loadList();
+        return true;
+    }
+    catch (e) {
+        if (m)
+            m.textContent = 'Save failed: ' + e.message;
+        log('Save failed: ' + e.message);
+        return false;
+    }
 }
-async function refreshDeviceControls(){
-  const s=await fetchDeviceStatus();latestDeviceStatus=s;renderInterfaceButtons(s);return s;
+async function runEditorScript() {
+    const name = document.getElementById('editorName').value.trim();
+    if (!name) {
+        const m = document.getElementById('editorMessage');
+        if (m)
+            m.textContent = 'Enter a filename first.';
+        log('Enter a filename');
+        return;
+    }
+    const m = document.getElementById('editorMessage');
+    if (m)
+        m.textContent = 'Saving to internal flash before execution…';
+    if (await saveScript()) {
+        if (m)
+            m.textContent = 'Saved to SPIFFS. Starting ' + name + '…';
+        await runScript(name);
+    }
 }
-async function refreshStatus(){
-  try{
-    const s=await fetchDeviceStatus();latestDeviceStatus=s;
-    const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
-    set('ssidVal',s.ssid||'—');set('chVal',s.channel??'—');set('autorunVal',s.autorunEnabled?(s.autorunScript||''):'disabled');
-    const autorun=document.getElementById('autorun');if(autorun&&!autorunDirty&&document.activeElement!==autorun)autorun.value=s.autorunScript||'';
-    setChip(document.getElementById('chipRunning'),s.running?'Running':'Idle',s.running?'good':'subtle');setChip(document.getElementById('chipAP'),'AP','good');
-    setChip(document.getElementById('chipSD'),s.sdReady?'SD OK':'No SD',s.sdReady?'good':'subtle');setChip(document.getElementById('chipHID'),s.hid?'HID on':'HID off',s.hid?'good':'subtle');
-    set('runLineVal',s.running?((s.script||'?')+' @ line '+s.line):'—');setChip(document.getElementById('chipStorage'),s.storage?'MSC on':'MSC off',s.storage?'good':'subtle');
-    const heroTag=document.getElementById('heroTag');if(heroTag)heroTag.textContent=`${s.sdReady?'SD':'No SD'} · ${s.storage?'MSC':'MSC off'} · ch${s.channel??'—'}`;
+function setChip(el, text, cls) { if (!el)
+    return; el.className = 'chip ' + (cls || ''); el.textContent = text; }
+function saveDuckPw() { sessionStorage.setItem('duckPw', document.getElementById('duckPw')?.value || ''); }
+function duckHeaders() { const pw = sessionStorage.getItem('duckPw') || ''; const h = {}; if (pw)
+    h['X-Duck-Password'] = pw; return h; }
+let latestDeviceStatus = null;
+async function fetchDeviceStatus() {
+    const r = await fetch('/status', { headers: duckHeaders(), cache: 'no-store' });
+    const text = await r.text();
+    if (!r.ok)
+        throw new Error(text || ('HTTP ' + r.status));
+    return JSON.parse(text);
+}
+function renderInterfaceButtons(s) {
+    const config = [
+        ['toggleHid', 'HID', !!s.hid, false],
+        ['toggleSd', 'SD', !!s.sdEnabled, !s.sdPresent],
+        ['toggleMsc', 'MSC', !!s.storage, (!s.sdReady || s.mscAvailable === false)]
+    ];
+    config.forEach(([id, label, on, disabled]) => {
+        const el = document.getElementById(id);
+        if (!el)
+            return;
+        el.textContent = disabled ? (label + (label === 'MSC' ? ' N/A' : ' MISSING')) : (label + ' ' + (on ? 'ON' : 'OFF'));
+        el.classList.toggle('on', on && !disabled);
+        el.classList.toggle('off', !on || disabled);
+        el.disabled = disabled;
+        el.setAttribute('aria-pressed', String(on));
+    });
+}
+async function refreshDeviceControls() {
+    const s = await fetchDeviceStatus();
+    latestDeviceStatus = s;
     renderInterfaceButtons(s);
-  }catch(e){setChip(document.getElementById('chipRunning'),'Offline','bad');}
+    return s;
 }
-function renderLibrary(){
-  const left=document.getElementById('libraryLeft'),right=document.getElementById('libraryRight');if(!left||!right)return;left.innerHTML='';right.innerHTML='';
-  if(!libraryCache.length){const empty=document.createElement('li');empty.className='muted';empty.textContent='No bundled scripts available in internal SPIFFS.';left.appendChild(empty);return;}
-  const groups=new Map();libraryCache.forEach(p=>{const parts=p.split('/'),folder=parts.length>1?parts[0]:'Root scripts';if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push(p);});
-  [...groups.entries()].forEach(([folder,files],index)=>{const li=document.createElement('li');li.className='lib-folder';const details=document.createElement('details');const summary=document.createElement('summary');const label=document.createElement('span');label.textContent=folder;const count=document.createElement('span');count.className='folder-count';count.textContent=String(files.length);summary.append(label,count);details.appendChild(summary);const nested=document.createElement('ul');nested.className='list lib-items';files.forEach(p=>appendScriptRow(nested,p,{showRun:true,showDelete:false}));details.appendChild(nested);li.appendChild(details);(index%2===0?left:right).appendChild(li);});
-}
-async function loadLibraryList(){try{const r=await fetch('/list',{headers:duckHeaders()});if(!r.ok){log('Library: '+await r.text());return;}const j=await r.json();libraryCache=[...new Set(Array.isArray(j)?j:[])].filter(p=>p.includes('/')&&!['linux','macos','other'].includes((p.split('/')[0]||'').toLowerCase())).sort((a,b)=>a.localeCompare(b));renderLibrary();}catch(e){log('Library: '+e);}}
-async function refreshExecLog(){const el=document.getElementById('execLog');if(!el)return;try{const r=await fetch('/exec/log?format=text',{headers:duckHeaders()});el.textContent=await r.text();el.scrollTop=el.scrollHeight;}catch(e){el.textContent=String(e);}}
-async function runScript(s){try{const r=await fetch('/run?s='+encodeURIComponent(s),{headers:duckHeaders(),cache:'no-store'});const t=await r.text();if(!r.ok){log(`Run failed (${r.status}): ${t}`);return;}log('Ran '+scriptShortName(s));refreshStatus();}catch(e){log('Run error: '+(e?.message||String(e)));}}
-async function delScript(s,button){
-  if(!button)return;
-  if(button.dataset.confirmDelete!=='1'){
-    button.dataset.confirmDelete='1';button.textContent='Sure?';button.setAttribute('aria-label','Click again to delete '+s);button.classList.add('confirming');
-    const timer=setTimeout(()=>{button.dataset.confirmDelete='0';button.textContent='Del';button.setAttribute('aria-label','Delete '+s);button.classList.remove('confirming');deleteButtonTimers.delete(button);},4000);
-    deleteButtonTimers.set(button,timer);
-    return;
-  }
-  const timer=deleteButtonTimers.get(button);if(timer)clearTimeout(timer);deleteButtonTimers.delete(button);
-  button.disabled=true;button.textContent='Deleting…';
-  try{
-    const r=await fetch('/delete?s='+encodeURIComponent(s),{method:'POST',headers:duckHeaders(),cache:'no-store'});
-    const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    log('Deleted '+scriptShortName(s));
-    await loadList();await refreshStatus();
-  }catch(e){
-    log('Delete failed: '+(e?.message||String(e)));
-    button.disabled=false;button.dataset.confirmDelete='0';button.textContent='Del';button.setAttribute('aria-label','Delete '+s);button.classList.remove('confirming');
-  }
-}
-async function saveAutorun(){
-  const input=document.getElementById('autorun');if(!input)return;
-  const value=input.value.trim(),fd=new FormData();fd.append('autorun_script',value);
-  try{
-    const r=await fetch('/settings',{method:'POST',body:fd,headers:duckHeaders(),cache:'no-store'});
-    const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    autorunDirty=false;log(value?'Autorun set: '+scriptShortName(value):'Autorun disabled');
-    const label=document.getElementById('autorunVal');if(label)label.textContent=value||'disabled';
-    await refreshStatus();
-  }catch(e){log('Autorun save failed: '+(e?.message||String(e)));}
-}
-async function sendLine(){const el=document.getElementById('line');if(!el)return;const line=el.value.trim();if(!line)return;const fd=new FormData();fd.append('line',line);const r=await fetch('/send',{method:'POST',body:fd,headers:duckHeaders()});log(await r.text());el.value='';}
-let settingsLoadToken=0;
-async function loadSettings(){
-  const token=++settingsLoadToken;
-  const message=document.getElementById('settingsMessage');
-  const deviceMessage=document.getElementById('deviceMessage');
-  if(message)message.textContent='Loading network settings…';
-  if(deviceMessage)deviceMessage.textContent='Checking exposed interfaces…';
-  const stillCurrent=()=>token===settingsLoadToken&&activeTab==='settings';
-  const fetchQuick=(url)=>{
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),5500);
-    return fetch(url,{headers:duckHeaders(),cache:'no-store',signal:controller.signal})
-      .finally(()=>clearTimeout(timer));
-  };
-  // Update each card as soon as its own endpoint responds. A stalled status
-  // request must never hold the network form in its loading state.
-  const settingsTask=(async()=>{
-    try{
-      const r=await fetchQuick('/settings');
-      const body=await r.text();
-      if(!r.ok)throw new Error(body||('HTTP '+r.status));
-      const s=JSON.parse(body);
-      if(!stillCurrent())return;
-      const put=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v;};
-      put('ssid',s.ssid||'');put('channel',s.channel||1);put('web_password',s.web_password||'');
-      if(message)message.textContent='';
-    }catch(e){
-      if(stillCurrent()&&message)message.textContent='Could not load network settings: '+(e.name==='AbortError'?'request timed out':e.message);
+async function refreshStatus() {
+    try {
+        const s = await fetchDeviceStatus();
+        latestDeviceStatus = s;
+        const set = (id, v) => { const e = document.getElementById(id); if (e)
+            e.textContent = v; };
+        set('ssidVal', s.ssid || '—');
+        set('chVal', s.channel ?? '—');
+        set('autorunVal', s.autorunEnabled ? (s.autorunScript || '') : 'disabled');
+        const autorun = document.getElementById('autorun');
+        if (autorun && !autorunDirty && document.activeElement !== autorun)
+            autorun.value = s.autorunScript || '';
+        setChip(document.getElementById('chipRunning'), s.running ? 'Running' : 'Idle', s.running ? 'good' : 'subtle');
+        setChip(document.getElementById('chipAP'), 'AP', 'good');
+        setChip(document.getElementById('chipSD'), s.sdReady ? 'SD OK' : 'No SD', s.sdReady ? 'good' : 'subtle');
+        setChip(document.getElementById('chipHID'), s.hid ? 'HID on' : 'HID off', s.hid ? 'good' : 'subtle');
+        set('runLineVal', s.running ? ((s.script || '?') + ' @ line ' + s.line) : '—');
+        setChip(document.getElementById('chipStorage'), s.storage ? 'MSC on' : 'MSC off', s.storage ? 'good' : 'subtle');
+        const heroTag = document.getElementById('heroTag');
+        if (heroTag)
+            heroTag.textContent = `${s.sdReady ? 'SD' : 'No SD'} · ${s.storage ? 'MSC' : 'MSC off'} · ch${s.channel ?? '—'}`;
+        renderInterfaceButtons(s);
     }
-  })();
-  const statusTask=(async()=>{
-    try{
-      const r=await fetchQuick('/status');
-      const body=await r.text();
-      if(!r.ok)throw new Error(body||('HTTP '+r.status));
-      const status=JSON.parse(body);
-      if(!stillCurrent())return;
-      latestDeviceStatus=status;
-      renderInterfaceButtons(status);
-      if(deviceMessage)deviceMessage.textContent='';
-    }catch(e){
-      if(stillCurrent()&&deviceMessage)deviceMessage.textContent='Could not read interface status: '+(e.name==='AbortError'?'request timed out':e.message);
+    catch (e) {
+        setChip(document.getElementById('chipRunning'), 'Offline', 'bad');
     }
-  })();
-  await Promise.all([settingsTask,statusTask]);
 }
-async function saveSettings(){
-  const ssid=document.getElementById('ssid')?.value.trim()||'';
-  const channel=Number(document.getElementById('channel')?.value||0);
-  const newPassword=document.getElementById('web_password')?.value??'';
-  const message=document.getElementById('settingsMessage');
-  if(!ssid||ssid.length>32){if(message)message.textContent='SSID must contain 1–32 characters.';return;}
-  if(!Number.isInteger(channel)||channel<1||channel>13){if(message)message.textContent='Channel must be between 1 and 13.';return;}
-  const fd=new FormData();fd.append('ssid',ssid);fd.append('channel',String(channel));fd.append('web_password',newPassword);
-  try{
-    if(message)message.textContent='Saving settings…';
-    const r=await fetch('/settings',{method:'POST',body:fd,headers:duckHeaders()});
-    const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    if(newPassword)sessionStorage.setItem('duckPw',newPassword);else sessionStorage.removeItem('duckPw');
-    if(message)message.textContent='Settings saved. Reconnect to the updated AP after changing SSID/channel.';
-    log(text);await refreshDeviceControls();
-  }catch(e){if(message)message.textContent='Save failed: '+e.message;log('Settings error: '+e.message);}
+function renderLibrary() {
+    const left = document.getElementById('libraryLeft'), right = document.getElementById('libraryRight');
+    if (!left || !right)
+        return;
+    left.innerHTML = '';
+    right.innerHTML = '';
+    if (!libraryCache.length) {
+        const empty = document.createElement('li');
+        empty.className = 'muted';
+        empty.textContent = 'No bundled scripts available in internal SPIFFS.';
+        left.appendChild(empty);
+        return;
+    }
+    const groups = new Map();
+    libraryCache.forEach(p => { const folder = libraryFolderName(p); if (!groups.has(folder))
+        groups.set(folder, []); groups.get(folder).push(p); });
+    const folderOrder = ['examples', 'advanced', 'demos', 'windows'];
+    [...groups.entries()].sort((a, b) => folderOrder.indexOf(a[0]) - folderOrder.indexOf(b[0])).forEach(([folder, files], index) => { const li = document.createElement('li'); li.className = 'lib-folder'; const details = document.createElement('details'); const summary = document.createElement('summary'); const label = document.createElement('span'); label.textContent = folder; const count = document.createElement('span'); count.className = 'folder-count'; count.textContent = String(files.length); summary.append(label, count); details.appendChild(summary); const nested = document.createElement('ul'); nested.className = 'list lib-items'; const displayCounts = new Map(); files.forEach(p => { const key = libraryDisplayName(p).toLowerCase(); displayCounts.set(key, (displayCounts.get(key) || 0) + 1); }); files.forEach(p => { const display = libraryDisplayName(p); const uniqueDisplay = displayCounts.get(display.toLowerCase()) > 1 ? scriptShortName(p) : display; appendScriptRow(nested, p, { showRun: true, showDelete: false, displayName: uniqueDisplay }); }); details.appendChild(nested); li.appendChild(details); (index % 2 === 0 ? left : right).appendChild(li); });
 }
-let modeChangeInProgress=false;
-async function toggleInterface(which){
-  if(modeChangeInProgress)return;
-  modeChangeInProgress=true;
-  const message=document.getElementById('deviceMessage');
-  document.querySelectorAll('.interface-btn').forEach(el=>el.disabled=true);
-  try{
-    const current=await fetchDeviceStatus();
-    let hid=!!current.hid,sd=!!current.sdEnabled,msc=!!current.storage;
-    if(which==='hid')hid=!hid;
-    else if(which==='sd'){sd=!sd;if(!sd)msc=false;}
-    else if(which==='msc')msc=!msc;
-    else return;
-    if(which==='msc'&&msc&&!current.sdReady)throw new Error('Insert and enable an SD card before exposing MSC.');
-    if(msc&&!sd)throw new Error('Enable SD before enabling MSC.');
-    const fd=new FormData();fd.append('hid',hid?'1':'0');fd.append('sd',sd?'1':'0');fd.append('storage',msc?'1':'0');
-    const r=await fetch('/mode',{method:'POST',body:fd,headers:duckHeaders()});
-    const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    if(message)message.textContent='';
-    await refreshDeviceControls();
-  }catch(e){if(message)message.textContent='Interface update failed: '+e.message;log('Mode error: '+e.message);}
-  finally{modeChangeInProgress=false;try{await refreshDeviceControls();}catch(e){if(message)message.textContent='Interface status unavailable: '+e.message;}}
+async function loadLibraryList() { try {
+    const r = await fetch('/list', { headers: duckHeaders(), cache: 'no-store' });
+    if (!r.ok) {
+        log('Library: ' + await r.text());
+        return;
+    }
+    const j = await r.json();
+    libraryCache = [...new Set(Array.isArray(j) ? j : [])].filter(isLibraryEntry).sort((a, b) => libraryFolderName(a).localeCompare(libraryFolderName(b)) || libraryRelativePath(a).localeCompare(libraryRelativePath(b)));
+    renderLibrary();
 }
-async function factoryReset(){
-  if(!window.confirm('confirm reset?'))return;
-  const button=document.getElementById('factoryResetButton');
-  const message=document.getElementById('deviceMessage');
-  if(button){button.disabled=true;button.textContent='Resetting…';}
-  try{
-    const r=await fetch('/factory-reset',{method:'POST',headers:duckHeaders()});
-    const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-    if(message)message.textContent='Reset accepted. Internal SPIFFS and NVS will be erased; firmware and SD card are retained.';
-    setTimeout(()=>{location.href='/index.html#dashboard';},4500);
-  }catch(e){if(message)message.textContent='Factory reset failed: '+e.message;if(button){button.disabled=false;button.textContent='Factory Reset';}}
+catch (e) {
+    log('Library: ' + e);
+} }
+async function refreshExecLog() { const el = document.getElementById('execLog'); if (!el)
+    return; try {
+    const r = await fetch('/exec/log?format=text', { headers: duckHeaders(), cache: 'no-store' });
+    const text = await r.text();
+    if (!r.ok)
+        throw new Error(text || ('HTTP ' + r.status));
+    el.textContent = text.trim() ? text.trimEnd() : 'No activity yet.';
+    el.scrollTop = el.scrollHeight;
 }
-
-(function(){
-  document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',e=>{if(el.tagName==='A')e.preventDefault();activateTab(el.dataset.tab);}));
-  document.addEventListener('submit',async e=>{
-    if(e.target.id!=='uploadForm')return;
-    e.preventDefault();
-    const form=e.target,file=document.getElementById('file')?.files[0];
-    const message=document.getElementById('uploadMessage'),button=form.querySelector('button[type="submit"]');
-    if(!file){if(message)message.textContent='Choose a .txt or .duck file first.';return;}
-    const ext=(file.name.split('.').pop()||'').toLowerCase();
-    if(!['txt','duck'].includes(ext)){if(message)message.textContent='Only .txt and .duck files are supported.';return;}
-    const fd=new FormData();fd.append('file',file,file.name);
-    const dest=document.getElementById('uploadStorage')?.value||'spiffs';
-    if(button){button.disabled=true;button.textContent='Uploading…';}
-    if(message){message.textContent='Uploading '+file.name+'…';message.classList.remove('success','error');}
-    try{
-      const r=await fetch('/upload?storage='+encodeURIComponent(dest),{method:'POST',body:fd,headers:duckHeaders()});
-      const text=await r.text();if(!r.ok)throw new Error(text||('HTTP '+r.status));
-      if(message){message.textContent='Uploaded '+file.name+' to '+(dest==='sd'?'SD card':'SPIFFS')+'.';message.classList.add('success');message.classList.remove('error');}
-      log(text);form.reset();await loadList();
-    }catch(err){if(message){message.textContent='Upload failed: '+err.message;message.classList.add('error');message.classList.remove('success');}log('Upload error: '+err.message);}
-    finally{if(button){button.disabled=false;button.textContent='Upload';}}
-  });
-  const initial=(location.hash||'').slice(1);
-  activateTab(['dashboard','scripts','library','settings','logs'].includes(initial)?initial:'dashboard');
-  document.documentElement.classList.remove('route-pending');
+catch (_) {
+    el.textContent = 'No activity yet.';
+} }
+async function runScript(s) { try {
+    const r = await fetch('/run?s=' + encodeURIComponent(s), { headers: duckHeaders(), cache: 'no-store' });
+    const t = await r.text();
+    if (!r.ok) {
+        log(`Run failed (${r.status}): ${t}`);
+        return;
+    }
+    log('Ran ' + scriptShortName(s));
+    refreshStatus();
+}
+catch (e) {
+    log('Run error: ' + (e?.message || String(e)));
+} }
+async function delScript(s, button) {
+    if (!button)
+        return;
+    if (button.dataset.confirmDelete !== '1') {
+        button.dataset.confirmDelete = '1';
+        button.textContent = 'Sure?';
+        button.setAttribute('aria-label', 'Click again to delete ' + s);
+        button.classList.add('confirming');
+        const timer = setTimeout(() => { button.dataset.confirmDelete = '0'; button.textContent = 'Del'; button.setAttribute('aria-label', 'Delete ' + s); button.classList.remove('confirming'); deleteButtonTimers.delete(button); }, 4000);
+        deleteButtonTimers.set(button, timer);
+        return;
+    }
+    const timer = deleteButtonTimers.get(button);
+    if (timer)
+        clearTimeout(timer);
+    deleteButtonTimers.delete(button);
+    button.disabled = true;
+    button.textContent = 'Deleting…';
+    try {
+        const r = await fetch('/delete?s=' + encodeURIComponent(s), { method: 'POST', headers: duckHeaders(), cache: 'no-store' });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        log('Deleted ' + scriptShortName(s));
+        await loadList();
+        await refreshStatus();
+    }
+    catch (e) {
+        log('Delete failed: ' + (e?.message || String(e)));
+        button.disabled = false;
+        button.dataset.confirmDelete = '0';
+        button.textContent = 'Del';
+        button.setAttribute('aria-label', 'Delete ' + s);
+        button.classList.remove('confirming');
+    }
+}
+async function saveAutorun() {
+    const input = document.getElementById('autorun');
+    if (!input)
+        return;
+    const value = input.value.trim(), fd = new FormData();
+    fd.append('autorun_script', value);
+    try {
+        const r = await fetch('/settings', { method: 'POST', body: fd, headers: duckHeaders(), cache: 'no-store' });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        autorunDirty = false;
+        log(value ? 'Autorun set: ' + scriptShortName(value) : 'Autorun disabled');
+        const label = document.getElementById('autorunVal');
+        if (label)
+            label.textContent = value || 'disabled';
+        await refreshStatus();
+    }
+    catch (e) {
+        log('Autorun save failed: ' + (e?.message || String(e)));
+    }
+}
+async function sendLine() { const el = document.getElementById('line'); if (!el)
+    return; const line = el.value.trim(); if (!line)
+    return; const fd = new FormData(); fd.append('line', line); const r = await fetch('/send', { method: 'POST', body: fd, headers: duckHeaders() }); log(await r.text()); el.value = ''; }
+let settingsLoadToken = 0;
+async function loadSettings() {
+    const token = ++settingsLoadToken;
+    const message = document.getElementById('settingsMessage');
+    const deviceMessage = document.getElementById('deviceMessage');
+    if (message)
+        message.textContent = 'Loading network settings…';
+    if (deviceMessage)
+        deviceMessage.textContent = 'Checking exposed interfaces…';
+    const stillCurrent = () => token === settingsLoadToken && activeTab === 'settings';
+    const fetchQuick = (url) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5500);
+        return fetch(url, { headers: duckHeaders(), cache: 'no-store', signal: controller.signal })
+            .finally(() => clearTimeout(timer));
+    };
+    const settingsTask = (async () => {
+        try {
+            const r = await fetchQuick('/settings');
+            const body = await r.text();
+            if (!r.ok)
+                throw new Error(body || ('HTTP ' + r.status));
+            const s = JSON.parse(body);
+            if (!stillCurrent())
+                return;
+            const put = (id, v) => { const e = document.getElementById(id); if (e)
+                e.value = v; };
+            put('ssid', s.ssid || '');
+            put('channel', s.channel || 1);
+            put('web_password', s.web_password || '');
+            if (message)
+                message.textContent = '';
+        }
+        catch (e) {
+            if (stillCurrent() && message)
+                message.textContent = 'Could not load network settings: ' + (e.name === 'AbortError' ? 'request timed out' : e.message);
+        }
+    })();
+    const statusTask = (async () => {
+        try {
+            const r = await fetchQuick('/status');
+            const body = await r.text();
+            if (!r.ok)
+                throw new Error(body || ('HTTP ' + r.status));
+            const status = JSON.parse(body);
+            if (!stillCurrent())
+                return;
+            latestDeviceStatus = status;
+            renderInterfaceButtons(status);
+            if (deviceMessage)
+                deviceMessage.textContent = '';
+        }
+        catch (e) {
+            if (stillCurrent() && deviceMessage)
+                deviceMessage.textContent = 'Could not read interface status: ' + (e.name === 'AbortError' ? 'request timed out' : e.message);
+        }
+    })();
+    await Promise.all([settingsTask, statusTask]);
+}
+async function saveSettings() {
+    const ssid = document.getElementById('ssid')?.value.trim() || '';
+    const channel = Number(document.getElementById('channel')?.value || 0);
+    const newPassword = document.getElementById('web_password')?.value ?? '';
+    const message = document.getElementById('settingsMessage');
+    if (!ssid || ssid.length > 32) {
+        if (message)
+            message.textContent = 'SSID must contain 1–32 characters.';
+        return;
+    }
+    if (!Number.isInteger(channel) || channel < 1 || channel > 13) {
+        if (message)
+            message.textContent = 'Channel must be between 1 and 13.';
+        return;
+    }
+    const fd = new FormData();
+    fd.append('ssid', ssid);
+    fd.append('channel', String(channel));
+    fd.append('web_password', newPassword);
+    try {
+        if (message)
+            message.textContent = 'Saving settings…';
+        const r = await fetch('/settings', { method: 'POST', body: fd, headers: duckHeaders() });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        if (newPassword)
+            sessionStorage.setItem('duckPw', newPassword);
+        else
+            sessionStorage.removeItem('duckPw');
+        if (message)
+            message.textContent = 'Settings saved. Reconnect to the updated AP after changing SSID/channel.';
+        log(text);
+        await refreshDeviceControls();
+    }
+    catch (e) {
+        if (message)
+            message.textContent = 'Save failed: ' + e.message;
+        log('Settings error: ' + e.message);
+    }
+}
+let modeChangeInProgress = false;
+async function toggleInterface(which) {
+    if (modeChangeInProgress)
+        return;
+    modeChangeInProgress = true;
+    const message = document.getElementById('deviceMessage');
+    document.querySelectorAll('.interface-btn').forEach(el => el.disabled = true);
+    try {
+        const current = await fetchDeviceStatus();
+        let hid = !!current.hid, sd = !!current.sdEnabled, msc = !!current.storage;
+        if (which === 'hid')
+            hid = !hid;
+        else if (which === 'sd') {
+            sd = !sd;
+            if (!sd)
+                msc = false;
+        }
+        else if (which === 'msc')
+            msc = !msc;
+        else
+            return;
+        if (which === 'msc' && msc && !current.sdReady)
+            throw new Error('Insert and enable an SD card before exposing MSC.');
+        if (msc && !sd)
+            throw new Error('Enable SD before enabling MSC.');
+        const fd = new FormData();
+        fd.append('hid', hid ? '1' : '0');
+        fd.append('sd', sd ? '1' : '0');
+        fd.append('storage', msc ? '1' : '0');
+        const r = await fetch('/mode', { method: 'POST', body: fd, headers: duckHeaders() });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        if (message)
+            message.textContent = '';
+        await refreshDeviceControls();
+    }
+    catch (e) {
+        if (message)
+            message.textContent = 'Interface update failed: ' + e.message;
+        log('Mode error: ' + e.message);
+    }
+    finally {
+        modeChangeInProgress = false;
+        try {
+            await refreshDeviceControls();
+        }
+        catch (e) {
+            if (message)
+                message.textContent = 'Interface status unavailable: ' + e.message;
+        }
+    }
+}
+async function factoryReset() {
+    if (!window.confirm('confirm reset?'))
+        return;
+    const button = document.getElementById('factoryResetButton');
+    const message = document.getElementById('deviceMessage');
+    if (button) {
+        button.disabled = true;
+        button.textContent = 'Resetting…';
+    }
+    try {
+        const r = await fetch('/factory-reset', { method: 'POST', headers: duckHeaders() });
+        const text = await r.text();
+        if (!r.ok)
+            throw new Error(text || ('HTTP ' + r.status));
+        if (message)
+            message.textContent = 'Reset accepted. Internal SPIFFS and NVS will be erased; firmware and SD card are retained.';
+        setTimeout(() => { location.href = '/index.html#dashboard'; }, 4500);
+    }
+    catch (e) {
+        if (message)
+            message.textContent = 'Factory reset failed: ' + e.message;
+        if (button) {
+            button.disabled = false;
+            button.textContent = 'Factory Reset';
+        }
+    }
+}
+(function () {
+    initialiseActivitySession();
+    window.addEventListener('online', checkActivitySession);
+    window.addEventListener('focus', checkActivitySession);
+    document.querySelectorAll('[data-tab]').forEach(el => el.addEventListener('click', e => { if (el.tagName === 'A')
+        e.preventDefault(); activateTab(el.dataset.tab); }));
+    document.addEventListener('submit', async (e) => {
+        if (e.target.id !== 'uploadForm')
+            return;
+        e.preventDefault();
+        const form = e.target, file = document.getElementById('file')?.files[0];
+        const message = document.getElementById('uploadMessage'), button = form.querySelector('button[type="submit"]');
+        if (!file) {
+            if (message)
+                message.textContent = 'Choose a .txt or .duck file first.';
+            return;
+        }
+        const safeFileName = file.name.trim().replace(/\s+/g, '_');
+        const ext = (safeFileName.split('.').pop() || '').toLowerCase();
+        if (!['txt', 'duck'].includes(ext)) {
+            if (message)
+                message.textContent = 'Only .txt and .duck files are supported.';
+            return;
+        }
+        const fd = new FormData();
+        fd.append('file', file, safeFileName);
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'Uploading…';
+        }
+        if (message) {
+            message.textContent = 'Uploading ' + safeFileName + '…';
+            message.classList.remove('success', 'error');
+        }
+        try {
+            const r = await fetch('/upload', { method: 'POST', body: fd, headers: duckHeaders() });
+            const text = await r.text();
+            if (!r.ok)
+                throw new Error(text || ('HTTP ' + r.status));
+            if (message) {
+                message.textContent = 'Uploaded examples/' + safeFileName + ' to internal SPIFFS.';
+                message.classList.add('success');
+                message.classList.remove('error');
+            }
+            log('Uploaded ' + safeFileName + ' to examples/');
+            form.reset();
+            await Promise.all([loadList(), loadLibraryList()]);
+        }
+        catch (err) {
+            if (message) {
+                message.textContent = 'Upload failed: ' + err.message;
+                message.classList.add('error');
+                message.classList.remove('success');
+            }
+            log('Upload error: ' + err.message);
+        }
+        finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = 'Upload';
+            }
+        }
+    });
+    const initial = (location.hash || '').slice(1);
+    activateTab(['dashboard', 'scripts', 'library', 'settings', 'logs', 'terminal'].includes(initial) ? initial : 'dashboard');
+    document.documentElement.classList.remove('route-pending');
 })();
-setInterval(()=>{if(activeTab==='dashboard')refreshStatus();},4000);
-setInterval(()=>{if(activeTab==='logs')refreshExecLog();},2500);
+setInterval(() => { if (activeTab === 'dashboard')
+    refreshStatus(); }, 4000);
+setInterval(() => { if (activeTab === 'logs')
+    refreshExecLog(); }, 2500);
+setInterval(checkActivitySession, 5000);)rawliteral";
 
-)rawliteral";
-
-static const char SETTINGS_JS[] PROGMEM = R"rawliteral(
-const log=(m)=>{const e=document.getElementById('log');e.textContent+=m+"\n";e.scrollTop=e.scrollHeight;};
-const clearLog=()=>{document.getElementById('log').textContent='';};
-function duckHeaders(){
-  const pw=sessionStorage.getItem('duckPw')||'';
-  const h={};
-  if(pw) h['X-Duck-Password']=pw;
-  return h;
+static const char SETTINGS_JS[] PROGMEM = R"rawliteral(const log = (m) => { const e = document.getElementById('log'); e.textContent += m + "\n"; e.scrollTop = e.scrollHeight; };
+const clearLog = () => { document.getElementById('log').textContent = ''; };
+function duckHeaders() {
+    const pw = sessionStorage.getItem('duckPw') || '';
+    const h = {};
+    if (pw)
+        h['X-Duck-Password'] = pw;
+    return h;
 }
-async function loadSettings(){
-  const r=await fetch('/settings',{headers:duckHeaders()});
-  const s=await r.json();
-  document.getElementById('ssid').value=s.ssid||'';
-  document.getElementById('password').value=s.password||'';
-  document.getElementById('channel').value=s.channel||1;
-  if(document.getElementById('stealth')) document.getElementById('stealth').checked=!!s.stealth;
-  if(document.getElementById('hidden_ap')) document.getElementById('hidden_ap').checked=!!s.hidden_ap;
-  if(document.getElementById('disable_led')) document.getElementById('disable_led').checked=!!s.disable_led;
-  if(document.getElementById('led_color')) document.getElementById('led_color').value=s.led_color||'#000028';
-  if(document.getElementById('web_password')) document.getElementById('web_password').value=s.web_password||'';
-  if(document.getElementById('autorun_delay_min')) document.getElementById('autorun_delay_min').value=s.autorun_delay_min||0;
-  if(document.getElementById('autorun_delay_max')) document.getElementById('autorun_delay_max').value=s.autorun_delay_max||0;
+async function loadSettings() {
+    const r = await fetch('/settings', { headers: duckHeaders() });
+    const s = await r.json();
+    document.getElementById('ssid').value = s.ssid || '';
+    document.getElementById('password').value = s.password || '';
+    document.getElementById('channel').value = s.channel || 1;
+    if (document.getElementById('stealth'))
+        document.getElementById('stealth').checked = !!s.stealth;
+    if (document.getElementById('hidden_ap'))
+        document.getElementById('hidden_ap').checked = !!s.hidden_ap;
+    if (document.getElementById('disable_led'))
+        document.getElementById('disable_led').checked = !!s.disable_led;
+    if (document.getElementById('led_color'))
+        document.getElementById('led_color').value = s.led_color || '#000028';
+    if (document.getElementById('web_password'))
+        document.getElementById('web_password').value = s.web_password || '';
+    if (document.getElementById('autorun_delay_min'))
+        document.getElementById('autorun_delay_min').value = s.autorun_delay_min || 0;
+    if (document.getElementById('autorun_delay_max'))
+        document.getElementById('autorun_delay_max').value = s.autorun_delay_max || 0;
 }
-async function saveSettings(){
-  const fd=new FormData();
-  fd.append('ssid',document.getElementById('ssid').value.trim());
-  fd.append('password',document.getElementById('password').value);
-  fd.append('channel',document.getElementById('channel').value);
-  if(document.getElementById('stealth')) fd.append('stealth',document.getElementById('stealth').checked?'1':'0');
-  if(document.getElementById('hidden_ap')) fd.append('hidden_ap',document.getElementById('hidden_ap').checked?'1':'0');
-  if(document.getElementById('disable_led')) fd.append('disable_led',document.getElementById('disable_led').checked?'1':'0');
-  if(document.getElementById('led_color')) fd.append('led_color',document.getElementById('led_color').value);
-  if(document.getElementById('web_password')) fd.append('web_password',document.getElementById('web_password').value);
-  if(document.getElementById('autorun_delay_min')) fd.append('autorun_delay_min',document.getElementById('autorun_delay_min').value);
-  if(document.getElementById('autorun_delay_max')) fd.append('autorun_delay_max',document.getElementById('autorun_delay_max').value);
-  const r=await fetch('/settings',{method:'POST',body:fd,headers:duckHeaders()});
-  log(await r.text());
-}
-let ledColorTimer=null;
-function scheduleLedColorApply(){
-  const el=document.getElementById('led_color');
-  if(!el) return;
-  clearTimeout(ledColorTimer);
-  ledColorTimer=setTimeout(applyLedColor,150);
-}
-async function applyLedColor(){
-  const el=document.getElementById('led_color');
-  if(!el) return;
-  const fd=new FormData();
-  fd.append('color',el.value);
-  try{
-    const r=await fetch('/led',{method:'POST',body:fd,headers:duckHeaders()});
+async function saveSettings() {
+    const fd = new FormData();
+    fd.append('ssid', document.getElementById('ssid').value.trim());
+    fd.append('password', document.getElementById('password').value);
+    fd.append('channel', document.getElementById('channel').value);
+    if (document.getElementById('stealth'))
+        fd.append('stealth', document.getElementById('stealth').checked ? '1' : '0');
+    if (document.getElementById('hidden_ap'))
+        fd.append('hidden_ap', document.getElementById('hidden_ap').checked ? '1' : '0');
+    if (document.getElementById('disable_led'))
+        fd.append('disable_led', document.getElementById('disable_led').checked ? '1' : '0');
+    if (document.getElementById('led_color'))
+        fd.append('led_color', document.getElementById('led_color').value);
+    if (document.getElementById('web_password'))
+        fd.append('web_password', document.getElementById('web_password').value);
+    if (document.getElementById('autorun_delay_min'))
+        fd.append('autorun_delay_min', document.getElementById('autorun_delay_min').value);
+    if (document.getElementById('autorun_delay_max'))
+        fd.append('autorun_delay_max', document.getElementById('autorun_delay_max').value);
+    const r = await fetch('/settings', { method: 'POST', body: fd, headers: duckHeaders() });
     log(await r.text());
-  }catch(e){
-    log('LED color error: '+(e?.message||String(e)));
-  }
+}
+let ledColorTimer = null;
+function scheduleLedColorApply() {
+    const el = document.getElementById('led_color');
+    if (!el)
+        return;
+    clearTimeout(ledColorTimer);
+    ledColorTimer = setTimeout(applyLedColor, 150);
+}
+async function applyLedColor() {
+    const el = document.getElementById('led_color');
+    if (!el)
+        return;
+    const fd = new FormData();
+    fd.append('color', el.value);
+    try {
+        const r = await fetch('/led', { method: 'POST', body: fd, headers: duckHeaders() });
+        log(await r.text());
+    }
+    catch (e) {
+        log('LED color error: ' + (e?.message || String(e)));
+    }
 }
 loadSettings();
-const ledColorEl=document.getElementById('led_color');
-if(ledColorEl){
-  ledColorEl.addEventListener('input',scheduleLedColorApply);
-  ledColorEl.addEventListener('change',applyLedColor);
-}
-)rawliteral";
+const ledColorEl = document.getElementById('led_color');
+if (ledColorEl) {
+    ledColorEl.addEventListener('input', scheduleLedColorApply);
+    ledColorEl.addEventListener('change', applyLedColor);
+})rawliteral";
 
-static const char TERMINAL_JS[] PROGMEM = R"rawliteral(
-const out=document.getElementById('out');const cmd=document.getElementById('cmd');
-const ws=new WebSocket(`ws://${location.host}/ws`);
-ws.onmessage=e=>{out.textContent+=e.data+"\n";out.scrollTop=out.scrollHeight;};
-const hostEl=document.getElementById('host');if(hostEl)hostEl.textContent=location.host;
-function clearOut(){out.textContent='';}
-function sendCmd(){if(!cmd.value.trim())return;if(ws.readyState!==WebSocket.OPEN){out.textContent+='\n[terminal] Connection is not ready yet.\n';out.scrollTop=out.scrollHeight;return;}ws.send(cmd.value);cmd.value='';}
-cmd.addEventListener('keydown',e=>{if(e.key==='Enter')sendCmd();});
-)rawliteral";
+static const char TERMINAL_JS[] PROGMEM = R"rawliteral(const out = document.getElementById('out');
+const cmd = document.getElementById('cmd');
+const ws = new WebSocket(`ws://${location.host}/ws`);
+ws.onmessage = e => { out.textContent += e.data + "\n"; out.scrollTop = out.scrollHeight; };
+const hostEl = document.getElementById('host');
+if (hostEl)
+    hostEl.textContent = location.host;
+function clearOut() { out.textContent = ''; }
+function sendCmd() { if (!cmd.value.trim())
+    return; if (ws.readyState !== WebSocket.OPEN) {
+    out.textContent += '\n[terminal] Connection is not ready yet.\n';
+    out.scrollTop = out.scrollHeight;
+    return;
+} ws.send(cmd.value); cmd.value = ''; }
+cmd.addEventListener('keydown', e => { if (e.key === 'Enter')
+    sendCmd(); });)rawliteral";

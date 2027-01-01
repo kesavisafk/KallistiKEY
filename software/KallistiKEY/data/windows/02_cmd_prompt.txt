@@ -1,4 +1,3 @@
-REM Open Command Prompt (Win+R)
 DEFAULTDELAY 100
 GUI r
 DELAY 500

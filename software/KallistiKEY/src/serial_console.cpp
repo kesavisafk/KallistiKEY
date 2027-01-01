@@ -5,7 +5,6 @@
 #include "diagnostics.h"
 #include "flash_filesystem.h"
 #include "file_storage.h"
-#include "sd_interface.h"
 #include "usb_mode_manager.h"
 #include "execution_history.h"
 
@@ -56,8 +55,8 @@ void printHelp() {
   out("  create <file>, remove <file>, rename <a> <b>");
   out("  write <file> <content>");
   out("  stream <file>, read, close");
-  out("  sd, sdls, import <sd:name>, export <name>");
-  out("  Paths: payload.txt (SPIFFS) or sd:payload.txt (SD card)");
+  out("  File commands operate on internal SPIFFS only.");
+  out("  Use USB mass storage on the host computer to manage the SD card.");
   out("Ducky extras: VAR, IF/ELSE, WHILE, SAVE/APPEND/READ, ATTACKMODE, LOCALE");
   out("Stealth settings: stealth, hidden_ap, disable_led, web_password,");
   out("  autorun_delay_min, autorun_delay_max (use: set <name> <value>)");
@@ -114,7 +113,18 @@ void executeCommand(const String &raw) {
     if (name == "ssid") device_settings::setSSID(value);
     else if (name == "password") device_settings::setPassword(value);
     else if (name == "channel") device_settings::setChannel(static_cast<uint8_t>(value.toInt()));
-    else if (name == "autorun") device_settings::setAutorun(value);
+    else if (name == "autorun") {
+      if (value.length() && !equalsNoCase(value, "off")) {
+        file_storage::Ref ref;
+        if (!file_storage::resolveScript(value, ref)) {
+          out("Autorun accepts scripts stored in internal SPIFFS only.");
+          return;
+        }
+        device_settings::setAutorun(ref.display);
+      } else {
+        device_settings::setAutorun("");
+      }
+    }
     else if (name == "stealth") device_settings::setStealthMode(value == "1" || equalsNoCase(value, "true"));
     else if (name == "hidden_ap") device_settings::setHiddenAp(value == "1" || equalsNoCase(value, "true"));
     else if (name == "disable_led") device_settings::setDisableLed(value == "1" || equalsNoCase(value, "true"));
@@ -143,50 +153,16 @@ void executeCommand(const String &raw) {
         ", script=" + payload_engine::runningScript() +
         ", line=" + String(payload_engine::currentLine()) +
         ", autorun=" + (device_settings::autorunEnabled() ? device_settings::getAutorun() : String("off")) +
-        ", sd=" + (file_storage::sdReady() ? "1" : "0") +
+        ", sd_msc_ready=" + (file_storage::sdReady() ? "1" : "0") +
         ", hid=" + (usb_mode_manager::hidEnabled() ? "1" : "0") +
         ", storage_usb=" + (usb_mode_manager::storageEnabled() ? "1" : "0"));
     if (payload_engine::lastError().length()) out("last_error=" + payload_engine::lastError());
     return;
   }
-  if (equalsNoCase(cmd, "sd") || startsWithNoCase(cmd, "sd status")) {
-    out(file_storage::infoJson());
-    return;
-  }
-  if (startsWithNoCase(cmd, "sdls")) {
-    if (!file_storage::sdReady()) {
-      out("SD not ready");
-      return;
-    }
-    out(sd_interface::listDir("/scripts"));
-    return;
-  }
-  if (startsWithNoCase(cmd, "import ")) {
-    String name = trimLine(cmd.substring(7));
-    file_storage::Ref src;
-    if (!file_storage::parseRef(name.startsWith("sd:") ? name : "sd:" + name, src)) {
-      out("Invalid name");
-      return;
-    }
-    if (!file_storage::exists(src)) {
-      out("SD file not found");
-      return;
-    }
-    String base = name;
-    if (base.startsWith("sd:")) base = base.substring(3);
-    if (file_storage::copyToSpiffs(src, base)) out("Imported to SPIFFS: " + base);
-    else out("Import failed");
-    return;
-  }
-  if (startsWithNoCase(cmd, "export ")) {
-    String name = trimLine(cmd.substring(7));
-    file_storage::Ref dst;
-    if (!file_storage::parseRef("sd:" + name, dst)) {
-      out("Invalid name");
-      return;
-    }
-    if (file_storage::copyToSd(name, dst)) out("Exported to " + dst.display);
-    else out("Export failed");
+  if (equalsNoCase(cmd, "sd") || startsWithNoCase(cmd, "sd status") ||
+      startsWithNoCase(cmd, "sdls") || startsWithNoCase(cmd, "import ") ||
+      startsWithNoCase(cmd, "export ")) {
+    out("SD file operations are disabled. Use USB mass storage from the host computer.");
     return;
   }
   if (startsWithNoCase(cmd, "run ")) {
@@ -208,8 +184,16 @@ void executeCommand(const String &raw) {
   }
   if (startsWithNoCase(cmd, "autorun ")) {
     String value = trimLine(cmd.substring(8));
-    if (startsWithNoCase(value, "off")) device_settings::setAutorun("");
-    else device_settings::setAutorun(value);
+    if (startsWithNoCase(value, "off")) {
+      device_settings::setAutorun("");
+    } else {
+      file_storage::Ref ref;
+      if (!file_storage::resolveScript(value, ref)) {
+        out("Autorun accepts scripts stored in internal SPIFFS only.");
+        return;
+      }
+      device_settings::setAutorun(ref.display);
+    }
     device_settings::save();
     out("Autorun saved");
     return;
@@ -233,6 +217,10 @@ void executeCommand(const String &raw) {
   }
   if (startsWithNoCase(cmd, "cat ")) {
     String path = trimLine(cmd.substring(4));
+    if (startsWithNoCase(path, "sd:") || startsWithNoCase(path, "sd/") || startsWithNoCase(path, "/sd/")) {
+      out("SD file operations are disabled. Use USB mass storage from the host computer.");
+      return;
+    }
     file_storage::Ref ref;
     if (file_storage::parseRef(path, ref) && file_storage::exists(ref)) {
       out(file_storage::readFile(ref));
@@ -243,11 +231,19 @@ void executeCommand(const String &raw) {
   }
   if (startsWithNoCase(cmd, "create ")) {
     String path = trimLine(cmd.substring(7));
+    if (startsWithNoCase(path, "sd:") || startsWithNoCase(path, "sd/") || startsWithNoCase(path, "/sd/")) {
+      out("SD file operations are disabled. Use USB mass storage from the host computer.");
+      return;
+    }
     out(flash_filesystem::create(path) ? ("> created file \"" + normalizePath(path) + "\"") : "Create failed");
     return;
   }
   if (startsWithNoCase(cmd, "remove ")) {
     String path = trimLine(cmd.substring(7));
+    if (startsWithNoCase(path, "sd:") || startsWithNoCase(path, "sd/") || startsWithNoCase(path, "/sd/")) {
+      out("SD file operations are disabled. Use USB mass storage from the host computer.");
+      return;
+    }
     out(flash_filesystem::remove(path) ? ("> removed file \"" + normalizePath(path) + "\"") : "Remove failed");
     return;
   }
@@ -260,6 +256,11 @@ void executeCommand(const String &raw) {
     }
     String a = trimLine(rest.substring(0, sp));
     String b = trimLine(rest.substring(sp + 1));
+    if (startsWithNoCase(a, "sd:") || startsWithNoCase(a, "sd/") || startsWithNoCase(a, "/sd/") ||
+        startsWithNoCase(b, "sd:") || startsWithNoCase(b, "sd/") || startsWithNoCase(b, "/sd/")) {
+      out("SD file operations are disabled. Use USB mass storage from the host computer.");
+      return;
+    }
     out(flash_filesystem::rename(a, b) ? ("> renamed \"" + normalizePath(a) + "\" to \"" + normalizePath(b) + "\"") : "Rename failed");
     return;
   }
@@ -272,11 +273,19 @@ void executeCommand(const String &raw) {
     }
     String file = trimLine(rest.substring(0, sp));
     String content = rest.substring(sp + 1);
+    if (startsWithNoCase(file, "sd:") || startsWithNoCase(file, "sd/") || startsWithNoCase(file, "/sd/")) {
+      out("SD file operations are disabled. Use USB mass storage from the host computer.");
+      return;
+    }
     out(flash_filesystem::append(file, content) ? ("> wrote to file \"" + normalizePath(file) + "\"") : "Write failed");
     return;
   }
   if (startsWithNoCase(cmd, "stream ")) {
     String file = trimLine(cmd.substring(7));
+    if (startsWithNoCase(file, "sd:") || startsWithNoCase(file, "sd/") || startsWithNoCase(file, "/sd/")) {
+      out("SD file operations are disabled. Use USB mass storage from the host computer.");
+      return;
+    }
     out(flash_filesystem::streamOpen(file) ? ("> opened stream \"" + normalizePath(file) + "\"") : "Stream open failed");
     return;
   }

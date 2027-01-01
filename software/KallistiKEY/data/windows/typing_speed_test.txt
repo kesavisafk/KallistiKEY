@@ -1,4 +1,3 @@
-REM Windows — typing benchmark in Notepad
 DEFAULTDELAY 50
 GUI r
 DELAY 300

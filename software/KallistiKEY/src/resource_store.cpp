@@ -24,10 +24,6 @@ String assetPath(const bundled::Asset &asset) {
   return String("/") + asset.path;
 }
 
-// The Linux/macOS demo folders are no longer shipped in the bundle because
-// the current Library UI intentionally hides those categories. Remove only
-// the original, unmodified bundled copies from existing SPIFFS installs.
-// User-edited files at the same paths are preserved.
 struct RetiredAssetFingerprint {
   const char *path;
   size_t length;
@@ -43,6 +39,11 @@ static const RetiredAssetFingerprint kRetiredAssets[] = {
     {"macos/02_safari.txt", 87, 0xF47B835B},
     {"macos/03_lock_screen.txt", 77, 0x01B1FC50},
     {"macos/04_textedit.txt", 123, 0xB1CB866F},
+    {"demos/07_led_blink.txt", 126, 0xAADF75A9},
+    {"windows/01_security_audit.txt", 876, 0x7438670B},
+    {"windows/02_network_audit.txt", 713, 0xE3BEE505},
+    {"windows/03_drive_demo.txt", 702, 0xECD05BDA},
+    {"rickroll.txt", 184, 0xFED14085},
 };
 
 bool matchesRetiredAsset(const String &path, size_t expectedLength,
@@ -81,7 +82,7 @@ String normalizedRelativePath(const String &input) {
 }
 
 String deletionMarkerPath(const String &relativePath) {
-  // FNV-1a keeps the marker filename short enough for SPIFFS path limits.
+
   const String path = normalizedRelativePath(relativePath);
   uint32_t hash = 2166136261u;
   for (size_t i = 0; i < path.length(); ++i) {
@@ -174,13 +175,11 @@ bool scriptDeletedForCurrentBundle(const String &relativePath) {
   version.trim();
   if (version == String(bundled::kDataVersion)) return true;
 
-  // Firmware data changed since the deletion. Retire the stale marker so the
-  // refreshed bundled script can be installed again.
   SPIFFS.remove(markerPath);
   return false;
 }
 
-}  // namespace
+}
 
 bool markScriptDeleted(const String &relativePath) {
   const String path = normalizedRelativePath(relativePath);
@@ -197,6 +196,79 @@ bool isScriptDeleted(const String &relativePath) {
   const String path = normalizedRelativePath(relativePath);
   if (!path.endsWith(".txt") && !path.endsWith(".duck")) return false;
   return scriptDeletedForCurrentBundle(path);
+}
+
+bool resolveBundledScriptAlias(const String &requestedName, String &relativePath) {
+  String request = requestedName;
+  request.trim();
+  request.replace('\\', '/');
+  while (request.startsWith("/")) request.remove(0, 1);
+  if (!request.length() || request.indexOf(':') >= 0 || request.indexOf("..") >= 0) return false;
+
+  String requestedFolder;
+  String requestedFile = request;
+  const int slash = request.indexOf('/');
+  if (slash >= 0) {
+    requestedFolder = request.substring(0, slash);
+    requestedFile = request.substring(slash + 1);
+    if (!requestedFile.length() || requestedFile.indexOf('/') >= 0) return false;
+  }
+  if (!requestedFile.endsWith(".txt") && !requestedFile.endsWith(".duck")) return false;
+
+  static const char *LIBRARY_DIRS[] = {"examples", "advanced", "demos", "windows", nullptr};
+  bool requestedFolderAllowed = !requestedFolder.length();
+  for (int i = 0; LIBRARY_DIRS[i]; ++i) {
+    if (requestedFolder.equalsIgnoreCase(LIBRARY_DIRS[i])) {
+      requestedFolderAllowed = true;
+      break;
+    }
+  }
+  if (!requestedFolderAllowed) return false;
+
+  String requestedLower = requestedFile;
+  requestedLower.toLowerCase();
+  String matchedPath;
+  size_t matchCount = 0;
+
+  for (size_t i = 0; i < bundled::kAssetCount; ++i) {
+    const bundled::Asset &asset = bundled::kAssets[i];
+    if (!isScriptAsset(asset)) continue;
+
+    String path = String(asset.path);
+    const int assetSlash = path.lastIndexOf('/');
+    if (assetSlash <= 0) continue;
+    const String folder = path.substring(0, assetSlash);
+    bool libraryFolder = false;
+    for (int j = 0; LIBRARY_DIRS[j]; ++j) {
+      if (folder.equalsIgnoreCase(LIBRARY_DIRS[j])) {
+        libraryFolder = true;
+        break;
+      }
+    }
+    if (!libraryFolder) continue;
+    if (requestedFolder.length() && !folder.equalsIgnoreCase(requestedFolder)) continue;
+
+    String displayFile = path.substring(assetSlash + 1);
+    size_t digits = 0;
+    while (digits < displayFile.length() && displayFile[digits] >= '0' && displayFile[digits] <= '9') {
+      ++digits;
+    }
+    if (digits > 0 && digits + 1 < displayFile.length() && displayFile[digits] == '_') {
+      displayFile.remove(0, digits + 1);
+    }
+    displayFile.toLowerCase();
+    if (displayFile != requestedLower) continue;
+    if (scriptDeletedForCurrentBundle(path)) continue;
+    if (!SPIFFS.exists(String("/") + path)) continue;
+
+    matchedPath = path;
+    ++matchCount;
+    if (matchCount > 1) return false; // Never guess when two Library labels collide.
+  }
+
+  if (matchCount != 1) return false;
+  relativePath = matchedPath;
+  return true;
 }
 
 bool installToSpiffs() {
@@ -270,4 +342,4 @@ bool installToSpiffs() {
   return true;
 }
 
-}  // namespace embedded_data
+}

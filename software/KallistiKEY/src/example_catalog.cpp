@@ -85,7 +85,7 @@ String listJson() {
 }
 
 String listSpiffsOnlyJson() {
-  return file_storage::listAllScriptsJson(false);
+  return file_storage::listAllScriptsJson();
 }
 
 String listCombinedJson() {

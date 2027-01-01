@@ -16,9 +16,6 @@ static bool mediaOn = false;
 static uint32_t cardSectors = 0;
 static uint32_t cardSectorSize = 512;
 
-// USB host accesses the real SD card through raw sector operations.
-// Do not use SD filesystem APIs while mediaOn is true: the host and
-// firmware must not access the same filesystem at the same time.
 static int32_t onRead(uint32_t lba, uint32_t offset, void *buffer, uint32_t bufsize) {
   (void)offset;
   if (!SD.cardType() || cardSectorSize == 0 || (bufsize % cardSectorSize) != 0) return -1;
@@ -46,8 +43,7 @@ static bool onStartStop(uint8_t power_condition, bool start, bool load_eject) {
   (void)power_condition;
   (void)start;
   (void)load_eject;
-  // The raw SD card is always present while registered. Avoid remounting
-  // it here because USB host operations bypass the Arduino filesystem.
+
   return true;
 }
 
@@ -73,7 +69,7 @@ bool registerOnly() {
   MSC.onRead(onRead);
   MSC.onWrite(onWrite);
   MSC.onStartStop(onStartStop);
-  MSC.mediaPresent(false); // registered before USB.begin; enable via ATTACKMODE STORAGE
+  MSC.mediaPresent(false);
   if (!MSC.begin(cardSectors, cardSectorSize)) {
     diagnostics::error("MSC begin failed");
     return false;
